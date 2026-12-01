@@ -9,6 +9,7 @@ import { readContinueFile } from "./parsers/continue";
 import { readGrokFile } from "./parsers/grok";
 import { readPiFile } from "./parsers/pi";
 import { copyOpencodeDb, readOpencodeRows } from "./parsers/opencode";
+import { copyDevinDb, readDevinRows } from "./parsers/devin";
 import { buildStatsRows, computeUndatedRemainder, parseStatsCache, type StatsCache, type UndatedRemainderModel } from "./parsers/statsCache";
 import type { RawUsage } from "./parsers/types";
 
@@ -107,6 +108,7 @@ export async function ingestAllSources(db: Database): Promise<IngestResult> {
 
   resetBrokenOpencodeSessions(db);
   ingestOpencode(db, stats);
+  ingestDevin(db, stats);
 
   const cache = loadStatsCache();
   let undatedRemainder: UndatedRemainderModel[] = [];
@@ -221,6 +223,46 @@ function ingestOpencode(db: Database, stats: IngestStats): void {
       if (upsertUsage(db, row, "replace")) stats.rowsWritten += 1;
     }
     setSourceFile(db, OPENCODE_WATERMARK_KEY, maxRowid, mtimeMs);
+  } finally {
+    copy.cleanup();
+  }
+}
+
+const DEVIN_WATERMARK_KEY = `${SOURCES.devinDb}::row_id`;
+
+function ingestDevin(db: Database, stats: IngestStats): void {
+  let mtimeMs = 0;
+  try {
+    const dbMtime = Math.floor(statSync(SOURCES.devinDb).mtimeMs);
+    let walMtime = 0;
+    try {
+      walMtime = Math.floor(statSync(`${SOURCES.devinDb}-wal`).mtimeMs);
+    } catch {
+      walMtime = 0;
+    }
+    mtimeMs = Math.max(dbMtime, walMtime);
+  } catch {
+    return;
+  }
+
+  const watermarkRow = db
+    .prepare("SELECT size, mtime_ms FROM source_file WHERE path = ?")
+    .get(DEVIN_WATERMARK_KEY) as { size: number; mtime_ms: number } | null;
+
+  if (watermarkRow && watermarkRow.mtime_ms === mtimeMs) {
+    stats.filesSkipped += 1;
+    return;
+  }
+
+  const copy = copyDevinDb(SOURCES.devinDb);
+  if (!copy) return;
+  try {
+    stats.filesRead += 1;
+    const { rows, maxRowId } = readDevinRows(copy.path, watermarkRow?.size ?? 0);
+    for (const row of rows) {
+      if (upsertUsage(db, row, "replace")) stats.rowsWritten += 1;
+    }
+    setSourceFile(db, DEVIN_WATERMARK_KEY, maxRowId, mtimeMs);
   } finally {
     copy.cleanup();
   }

@@ -211,6 +211,33 @@ describe("per-day model breakdown", () => {
     expect(validateOutput(output)).toEqual([]);
   });
 
+  test("devin and deepseek flash stay visible per day even outside the global top models", () => {
+    const rows: UsageRow[] = [];
+    for (let index = 0; index < TOP_MODELS_PER_DAY; index += 1) {
+      rows.push(row({ model: `large-${index}`, inputTokens: 10_000 - index * 100, outputTokens: 0, sessionId: `large-${index}` }));
+    }
+    rows.push(row({ agent: "devin", provider: "devin", model: "swe-2-1-high", inputTokens: 10, outputTokens: 1, sessionId: "devin-1" }));
+    rows.push(
+      row({
+        agent: "pi",
+        provider: "opencode-go",
+        model: "deepseek-v4.1-flash",
+        inputTokens: 20,
+        outputTokens: 2,
+        sessionId: "pi-1",
+      }),
+    );
+    rows.push(row({ model: "small-unfocused", inputTokens: 5, outputTokens: 0, sessionId: "small-1" }));
+
+    const output = aggregate({ ...base, rows });
+    const names = output.days[0].models.map((entry) => entry.model);
+    expect(names).toContain("swe-2-1-high");
+    expect(names).toContain("deepseek-v4.1-flash");
+    expect(names).toContain("other");
+    expect(names).not.toContain("small-unfocused");
+    expect(validateOutput(output)).toEqual([]);
+  });
+
   test("day model costs are rounded to cents and never include zero rows", () => {
     const output = aggregate({ ...base, rows: [row()] });
     expect(output.days[0].models.length).toBe(1);

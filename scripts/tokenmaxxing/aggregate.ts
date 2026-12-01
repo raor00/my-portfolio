@@ -25,8 +25,13 @@ export interface UsageRow {
   usageDate: string;
 }
 
-/** Models kept per day; everything else is folded into a single "other" row. */
+/** Globally largest models kept per day; focused agent models are always kept too. */
 export const TOP_MODELS_PER_DAY = 8;
+
+function isFocusedModel(provider: string, model: string): boolean {
+  const normalized = model.toLowerCase();
+  return provider === "devin" || (normalized.includes("deepseek") && normalized.includes("flash"));
+}
 
 /** Precomputed breakdown windows. */
 export const BREAKDOWN_WINDOWS = ["7", "30", "90", "365", "all"] as const;
@@ -377,7 +382,11 @@ export function aggregate(options: AggregateOptions): TokenmaxxingOutput {
   const firstUsageDate = candidates.length > 0 ? candidates.sort()[0] : "";
 
   const rankedModels = [...models.entries()].sort((a, b) => b[1].tokens - a[1].tokens);
-  const topModelKeys = rankedModels.slice(0, TOP_MODELS_PER_DAY).map(([key]) => key);
+  const globalTopKeys = rankedModels.slice(0, TOP_MODELS_PER_DAY).map(([key]) => key);
+  const focusedKeys = rankedModels
+    .filter(([, entry]) => isFocusedModel(entry.provider, entry.model))
+    .map(([key]) => key);
+  const topModelKeys = [...new Set([...globalTopKeys, ...focusedKeys])];
   const topModelSet = new Set(topModelKeys);
 
   const outputDays: TokenmaxxingDay[] = [...days.entries()]

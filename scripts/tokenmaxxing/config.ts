@@ -30,6 +30,8 @@ export const SOURCES = {
   piSessions: join(HOME, ".pi", "agent", "sessions"),
   opencodeDb: join(HOME, ".local", "share", "opencode", "opencode.db"),
   opencodeAuthFile: join(HOME, ".local", "share", "opencode", "auth.json"),
+  /** Devin CLI SQLite sessions database. */
+  devinDb: join(HOME, ".local", "share", "devin", "cli", "sessions.db"),
 } as const;
 
 /**
@@ -73,6 +75,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   grok: "Grok",
   zai: "z.ai",
   ollama: "Ollama",
+  devin: "Devin",
 };
 
 export function providerLabel(provider: string): string {

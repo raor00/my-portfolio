@@ -65,7 +65,7 @@ interface QuotaProvider {
 }
 
 type BreakdownKey = "7" | "30" | "90" | "365" | "all";
-type Period = 7 | 30 | 90 | 0;
+type Period = "today" | "yesterday" | 7 | 30 | 90 | 0 | "custom";
 type Metric = "tokens" | "cost";
 type ChartMode = "provider" | "model";
 type BreakdownTab = "provider" | "model" | "day";
@@ -108,23 +108,25 @@ const cardLift = { y: -2, transition: { duration: 0.2, ease: "easeOut" as const 
 
 /* ── Palette ─────────────────────────────────────────────── */
 /**
- * Seven slots, one per provider that can actually be co-visible in a window:
- * anthropic, nan, opencode-go, xai/grok, openai, lyber, deepseek.
+ * Eight slots, one per provider that can actually be co-visible in a window:
+ * anthropic, nan, opencode-go, xai/grok, openai, lyber, deepseek, devin.
  *
  * Checked with the dataviz palette validator (light mode), all pairs:
  * - normal-vision separation PASS (worst pair ΔE 15.8)
  * - CVD separation does NOT fully pass: worst pair ΔE 5.6 (deutan), below the
  *   checker's floor. That is why every chart keeps legends, tooltips and
  *   direct labels visible at all times as the secondary encoding.
- * - chroma floor and contrast vs surface pass for all seven slots.
+ * - chroma floor and contrast vs surface pass for the original seven slots.
+ *   Devin uses the eighth lime slot; legends and direct labels remain the
+ *   redundant encoding because categorical color alone is not sufficient.
  *
  * The order here is the display order, never the ranking: a provider keeps its
  * color when its volume changes or when the period changes.
  */
-const channelColors = ["#d97706", "#2563eb", "#a21caf", "#db2777", "#0891b2", "#15803d", "#854d0e"];
+const channelColors = ["#d97706", "#2563eb", "#a21caf", "#db2777", "#0891b2", "#15803d", "#854d0e", "#65a30d"];
 const neutralColor = "#a1a1aa";
 
-/** Amber belongs to Anthropic; every other provider id stays neutral and folds into "Other". */
+/** Amber belongs to Anthropic; every unmapped provider id stays neutral and folds into "Other". */
 const providerSlots: Record<string, number> = {
   anthropic: 0,
   nan: 1,
@@ -134,6 +136,7 @@ const providerSlots: Record<string, number> = {
   openai: 4,
   lyber: 5,
   deepseek: 6,
+  devin: 7,
 };
 
 function hasSlot(provider: string): boolean {
@@ -194,19 +197,168 @@ function dayLabel(date: string, lang: string): string {
   return new Intl.DateTimeFormat(lang === "es" ? "es-VE" : "en-US", { day: "numeric", month: "short" }).format(parsed);
 }
 
-function isoDays(period: Period): string[] {
-  const last = data.days.length > 0 ? data.days[data.days.length - 1].date : new Date().toISOString().slice(0, 10);
-  const end = new Date(`${last}T00:00:00.000Z`);
+function shiftIsoDate(isoDate: string, deltaDays: number): string {
+  const ms = Date.parse(`${isoDate}T00:00:00.000Z`) + deltaDays * 86_400_000;
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+function getLatestDate(): string {
+  if (data.days.length > 0) return data.days[data.days.length - 1].date;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: data.timezone || "America/Caracas" }).format(new Date());
+}
+
+function isoDays(period: Period, customFrom: string, customTo: string): string[] {
+  const last = getLatestDate();
   const first = data.firstUsageDate || (data.days.length > 0 ? data.days[0].date : last);
-  const span =
-    period === 0
-      ? Math.max(1, Math.round((end.getTime() - Date.parse(`${first}T00:00:00.000Z`)) / 86_400_000) + 1)
-      : period;
+
+  let startStr: string;
+  let endStr: string;
+
+  if (period === "today") {
+    startStr = last;
+    endStr = last;
+  } else if (period === "yesterday") {
+    const yesterday = shiftIsoDate(last, -1);
+    startStr = yesterday;
+    endStr = yesterday;
+  } else if (period === "custom") {
+    const a = customFrom || last;
+    const b = customTo || last;
+    startStr = a <= b ? a : b;
+    endStr = a <= b ? b : a;
+  } else if (period === 0) {
+    startStr = first;
+    endStr = last;
+  } else {
+    endStr = last;
+    startStr = shiftIsoDate(last, -(period - 1));
+  }
+
+  const startMs = Date.parse(`${startStr}T00:00:00.000Z`);
+  const endMs = Date.parse(`${endStr}T00:00:00.000Z`);
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs < startMs) return [];
+
+  const span = Math.min(3650, Math.round((endMs - startMs) / 86_400_000) + 1);
   const dates: string[] = [];
-  for (let offset = span - 1; offset >= 0; offset -= 1) {
-    dates.push(new Date(end.getTime() - offset * 86_400_000).toISOString().slice(0, 10));
+  for (let offset = 0; offset < span; offset += 1) {
+    dates.push(new Date(startMs + offset * 86_400_000).toISOString().slice(0, 10));
   }
   return dates;
+}
+
+const providerLabelMap = new Map(data.breakdowns.all.providers.map((entry) => [entry.provider, entry.label]));
+
+function buildDynamicBreakdown(dates: string[]): BreakdownWindow {
+  if (dates.length === 0) return { providers: [], models: [] };
+  const start = dates[0];
+  const end = dates[dates.length - 1];
+
+  const providersMap = new Map<string, BreakdownProvider>();
+  const modelsMap = new Map<string, BreakdownModel>();
+
+  for (const day of data.days) {
+    if (day.date < start || day.date > end) continue;
+
+    for (const [provider, entry] of Object.entries(day.providers)) {
+      const current = providersMap.get(provider) ?? {
+        provider,
+        label: providerLabelMap.get(provider) ?? provider,
+        sessions: 0,
+        tokens: 0,
+        cachedInput: 0,
+        uncachedInput: 0,
+        output: 0,
+        costUsd: 0,
+      };
+      current.tokens += entry.tokens;
+      current.cachedInput += entry.cachedInput;
+      current.uncachedInput += entry.uncachedInput;
+      current.output += entry.output;
+      current.costUsd += entry.costUsd;
+      providersMap.set(provider, current);
+    }
+
+    for (const entry of day.models) {
+      const key = `${entry.provider}/${entry.model}`;
+      const current = modelsMap.get(key) ?? {
+        provider: entry.provider,
+        label: providerLabelMap.get(entry.provider) ?? entry.provider,
+        model: entry.model,
+        sessions: 0,
+        tokens: 0,
+        cachedInput: 0,
+        uncachedInput: 0,
+        output: 0,
+        costUsd: 0,
+        lastUsed: day.date,
+      };
+      current.tokens += entry.tokens;
+      current.cachedInput += entry.cachedInput;
+      current.uncachedInput += entry.uncachedInput;
+      current.output += entry.output;
+      current.costUsd += entry.costUsd;
+      if (day.date > current.lastUsed) current.lastUsed = day.date;
+      modelsMap.set(key, current);
+    }
+  }
+
+  return {
+    providers: [...providersMap.values()].sort((a, b) => b.tokens - a.tokens),
+    models: [...modelsMap.values()].sort((a, b) => b.tokens - a.tokens),
+  };
+}
+
+/* ── Focused agent usage helpers ─────────────────────────── */
+interface UsageTotals {
+  tokens: number;
+  cachedInput: number;
+  uncachedInput: number;
+  output: number;
+  costUsd: number;
+}
+
+function emptyUsageTotals(): UsageTotals {
+  return { tokens: 0, cachedInput: 0, uncachedInput: 0, output: 0, costUsd: 0 };
+}
+
+function sumModelUsage(entries: BreakdownModel[]): UsageTotals {
+  const total = emptyUsageTotals();
+  for (const entry of entries) {
+    total.tokens += entry.tokens;
+    total.cachedInput += entry.cachedInput;
+    total.uncachedInput += entry.uncachedInput;
+    total.output += entry.output;
+    total.costUsd += entry.costUsd;
+  }
+  return total;
+}
+
+function isDeepseekFlashModel(model: string): boolean {
+  const normalized = model.toLowerCase();
+  return normalized.includes("deepseek") && normalized.includes("flash");
+}
+
+function devinFamily(model: string): string {
+  if (model.startsWith("swe-2-1")) return "SWE-2.1";
+  if (model.startsWith("swe-2")) return "SWE-2";
+  return model;
+}
+
+function groupDevinFamilies(entries: BreakdownModel[]): (UsageTotals & { label: string })[] {
+  const families = new Map<string, UsageTotals>();
+  for (const entry of entries) {
+    const label = devinFamily(entry.model);
+    const total = families.get(label) ?? emptyUsageTotals();
+    total.tokens += entry.tokens;
+    total.cachedInput += entry.cachedInput;
+    total.uncachedInput += entry.uncachedInput;
+    total.output += entry.output;
+    total.costUsd += entry.costUsd;
+    families.set(label, total);
+  }
+  return [...families.entries()]
+    .map(([label, total]) => ({ label, ...total }))
+    .sort((a, b) => b.tokens - a.tokens);
 }
 
 /* ── Local building blocks ───────────────────────────────── */
@@ -304,7 +456,15 @@ export default function TokenmaxxingPage() {
   const { t, lang } = useLanguage();
   const copy = t.tokenmaxxing;
 
+  const latestDate = useMemo(() => getLatestDate(), []);
+  const earliestDate = useMemo(
+    () => data.firstUsageDate || (data.days.length > 0 ? data.days[0].date : latestDate),
+    [latestDate],
+  );
+
   const [period, setPeriod] = useState<Period>(30);
+  const [customFrom, setCustomFrom] = useState<string>(() => shiftIsoDate(getLatestDate(), -6));
+  const [customTo, setCustomTo] = useState<string>(() => getLatestDate());
   const [metric, setMetric] = useState<Metric>("tokens");
   const [mode, setMode] = useState<ChartMode>("provider");
   const [isolated, setIsolated] = useState<string | null>(null);
@@ -312,12 +472,28 @@ export default function TokenmaxxingPage() {
   const [hover, setHover] = useState<number | null>(null);
   const [breakdownTab, setBreakdownTab] = useState<BreakdownTab>("provider");
 
-  const dates = useMemo(() => isoDays(period), [period]);
+  const dates = useMemo(() => isoDays(period, customFrom, customTo), [period, customFrom, customTo]);
 
-  const breakdownKey: BreakdownKey = period === 0 ? "all" : (String(period) as BreakdownKey);
-  const breakdown = data.breakdowns[breakdownKey];
+  const isDynamicPeriod = period === "today" || period === "yesterday" || period === "custom";
+  const breakdown = useMemo<BreakdownWindow>(() => {
+    if (isDynamicPeriod) return buildDynamicBreakdown(dates);
+    const key: BreakdownKey = period === 0 ? "all" : (String(period) as BreakdownKey);
+    return data.breakdowns[key];
+  }, [isDynamicPeriod, dates, period]);
 
-  const periodLabel = period === 0 ? copy.allTime : period === 7 ? copy.last7 : period === 30 ? copy.last30 : copy.last90;
+  const periodLabel = useMemo(() => {
+    if (period === "today") return dates[0] ? `${copy.today} (${dayLabel(dates[0], lang)})` : copy.today;
+    if (period === "yesterday") return dates[0] ? `${copy.yesterday} (${dayLabel(dates[0], lang)})` : copy.yesterday;
+    if (period === "custom") {
+      if (dates.length === 0) return copy.periodCustom;
+      if (dates.length === 1) return dayLabel(dates[0], lang);
+      return `${dayLabel(dates[0], lang)} — ${dayLabel(dates[dates.length - 1], lang)}`;
+    }
+    if (period === 0) return copy.allTime;
+    if (period === 7) return copy.last7;
+    if (period === 30) return copy.last30;
+    return copy.last90;
+  }, [period, dates, copy, lang]);
 
   const split = useMemo(() => {
     let cachedInput = 0;
@@ -333,7 +509,55 @@ export default function TokenmaxxingPage() {
 
   const periodCost = useMemo(() => breakdown.providers.reduce((sum, entry) => sum + entry.costUsd, 0), [breakdown]);
 
-  /* Donut: top 6 providers + other, colored by entity. */
+  /* Dedicated Devin + DeepSeek Flash view. It follows the selected period and
+     also keeps a time-aligned comparison from the first local Devin record. */
+  const devinModels = useMemo(() => breakdown.models.filter((entry) => entry.provider === "devin"), [breakdown]);
+  const devinUsage = useMemo<UsageTotals>(() => {
+    const provider = breakdown.providers.find((entry) => entry.provider === "devin");
+    if (!provider) return sumModelUsage(devinModels);
+    return {
+      tokens: provider.tokens,
+      cachedInput: provider.cachedInput,
+      uncachedInput: provider.uncachedInput,
+      output: provider.output,
+      costUsd: provider.costUsd,
+    };
+  }, [breakdown, devinModels]);
+  const devinFamilies = useMemo(() => groupDevinFamilies(devinModels), [devinModels]);
+
+  const deepseekFlashModels = useMemo(
+    () => breakdown.models.filter((entry) => isDeepseekFlashModel(entry.model)),
+    [breakdown],
+  );
+  const deepseekFlashUsage = useMemo(() => sumModelUsage(deepseekFlashModels), [deepseekFlashModels]);
+  const allTimeDeepseekFlashUsage = useMemo(
+    () => sumModelUsage(data.breakdowns.all.models.filter((entry) => isDeepseekFlashModel(entry.model))),
+    [],
+  );
+
+  const firstDevinDate = useMemo(() => data.days.find((day) => day.providers.devin)?.date ?? null, []);
+  const devinEra = useMemo(() => {
+    if (!firstDevinDate) return null;
+    const eraDates = isoDays("custom", firstDevinDate, latestDate);
+    const eraBreakdown = buildDynamicBreakdown(eraDates);
+    const eraDevinProvider = eraBreakdown.providers.find((entry) => entry.provider === "devin");
+    const eraDeepseekModels = eraBreakdown.models.filter((entry) => isDeepseekFlashModel(entry.model));
+    return {
+      start: firstDevinDate,
+      devin: eraDevinProvider
+        ? {
+            tokens: eraDevinProvider.tokens,
+            cachedInput: eraDevinProvider.cachedInput,
+            uncachedInput: eraDevinProvider.uncachedInput,
+            output: eraDevinProvider.output,
+            costUsd: eraDevinProvider.costUsd,
+          }
+        : emptyUsageTotals(),
+      deepseek: sumModelUsage(eraDeepseekModels),
+    };
+  }, [firstDevinDate, latestDate]);
+
+  /* Donut: top providers + other, colored by entity. */
   const donutSlices = useMemo(() => {
     const ranked = [...breakdown.providers].sort((a, b) => b.tokens - a.tokens);
     const top = ranked.filter((entry) => hasSlot(entry.provider));
@@ -585,7 +809,7 @@ export default function TokenmaxxingPage() {
           </motion.p>
         </motion.div>
 
-        <motion.div variants={fadeUp} initial="hidden" animate="visible" className="mb-6">
+        <motion.div variants={fadeUp} initial="hidden" animate="visible" className="mb-6 flex flex-wrap items-center gap-3">
           <Segmented
             label={copy.period}
             value={period}
@@ -595,12 +819,60 @@ export default function TokenmaxxingPage() {
               setHover(null);
             }}
             options={[
+              { value: "today" as Period, label: copy.periodToday },
+              { value: "yesterday" as Period, label: copy.periodYesterday },
               { value: 7 as Period, label: copy.period7 },
               { value: 30 as Period, label: copy.period30 },
               { value: 90 as Period, label: copy.period90 },
               { value: 0 as Period, label: copy.periodAll },
+              { value: "custom" as Period, label: copy.periodCustom },
             ]}
           />
+
+          {period === "custom" && (
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="flex items-center gap-1.5 text-xs" style={{ color: mutedInk }}>
+                <span className="tech-label">{copy.customFrom}</span>
+                <input
+                  type="date"
+                  value={customFrom}
+                  min={earliestDate}
+                  max={latestDate}
+                  onChange={(event) => {
+                    setCustomFrom(event.target.value);
+                    setHover(null);
+                  }}
+                  className="rounded-xl px-2.5 py-1 text-xs outline-none focus:ring-2 focus:ring-amber-600/30"
+                  style={{
+                    background: "#ffffff",
+                    color: ink,
+                    border: `1px solid ${borderTone}`,
+                    fontFamily: "var(--font-mono-display), monospace",
+                  }}
+                />
+              </label>
+              <label className="flex items-center gap-1.5 text-xs" style={{ color: mutedInk }}>
+                <span className="tech-label">{copy.customTo}</span>
+                <input
+                  type="date"
+                  value={customTo}
+                  min={earliestDate}
+                  max={latestDate}
+                  onChange={(event) => {
+                    setCustomTo(event.target.value);
+                    setHover(null);
+                  }}
+                  className="rounded-xl px-2.5 py-1 text-xs outline-none focus:ring-2 focus:ring-amber-600/30"
+                  style={{
+                    background: "#ffffff",
+                    color: ink,
+                    border: `1px solid ${borderTone}`,
+                    fontFamily: "var(--font-mono-display), monospace",
+                  }}
+                />
+              </label>
+            </div>
+          )}
         </motion.div>
 
         {/* KPI row */}
@@ -650,6 +922,121 @@ export default function TokenmaxxingPage() {
               </Card>
             );
           })}
+        </motion.div>
+
+        {/* Devin + DeepSeek Flash focus */}
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="mb-4"
+        >
+          <motion.div variants={fadeUp} className="p-5 sm:p-6" style={surfaceStyle}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h2 className="text-base font-semibold" style={{ color: ink }}>
+                  {copy.devinDeepseekTitle}
+                </h2>
+                <p className="mt-1 max-w-2xl text-xs leading-snug" style={{ color: mutedInk }}>
+                  {copy.devinDeepseekHelp}
+                </p>
+              </div>
+              <p className="text-xs" style={{ color: mutedInk }}>
+                {periodLabel}
+              </p>
+            </div>
+
+            {devinEra && devinEra.devin.tokens > 0 && (
+              <div
+                className="mt-4 rounded-xl px-4 py-4"
+                style={{ background: "#fafafa", border: `1px solid ${borderTone}` }}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-sm font-medium" style={{ color: ink }}>
+                    {copy.sinceFirstDevin}: {dayLabel(devinEra.start, lang)}
+                  </p>
+                  <p className="text-[11px]" style={{ color: mutedInk }}>
+                    {copy.sinceFirstDevinHelp}
+                  </p>
+                </div>
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      Devin
+                    </p>
+                    <p className="mt-0.5 text-lg font-semibold" style={{ color: ink, fontVariantNumeric: "tabular-nums" }}>
+                      {compact(devinEra.devin.tokens)}
+                    </p>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      {copy.costUnavailable}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      DeepSeek Flash
+                    </p>
+                    <p className="mt-0.5 text-lg font-semibold" style={{ color: ink, fontVariantNumeric: "tabular-nums" }}>
+                      {compact(devinEra.deepseek.tokens)}
+                    </p>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      {usd(devinEra.deepseek.costUsd)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      {copy.deepseekPerDevin}
+                    </p>
+                    <p className="mt-0.5 text-lg font-semibold" style={{ color: ink, fontVariantNumeric: "tabular-nums" }}>
+                      {(devinEra.deepseek.tokens / devinEra.devin.tokens).toFixed(2)}×
+                    </p>
+                    <p className="text-[11px]" style={{ color: mutedInk }}>
+                      {copy.tokensCompared}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <AgentUsageCard
+                title={copy.devinCardTitle}
+                help={copy.devinCardHelp}
+                color={providerColor("devin")}
+                usage={devinUsage}
+                costText={copy.costUnavailable}
+                rowsTitle={copy.modelFamilies}
+                rows={devinFamilies.slice(0, 4).map((family) => ({
+                  label: family.label,
+                  detail: `${copy.output}: ${compact(family.output)}`,
+                  tokens: family.tokens,
+                }))}
+                cachedLabel={copy.cached}
+                uncachedLabel={copy.uncached}
+                outputLabel={copy.output}
+                emptyLabel={copy.empty}
+              />
+
+              <AgentUsageCard
+                title={copy.deepseekCardTitle}
+                help={copy.deepseekCardHelp}
+                color={providerColor("deepseek")}
+                usage={deepseekFlashUsage}
+                costText={`${copy.costEstimated}: ${usd(deepseekFlashUsage.costUsd)}`}
+                rowsTitle={copy.topVariants}
+                rows={deepseekFlashModels.slice(0, 4).map((entry) => ({
+                  label: entry.model,
+                  detail: `${entry.label}${entry.costUsd > 0 ? ` · ${usd(entry.costUsd)}` : ""}`,
+                  tokens: entry.tokens,
+                }))}
+                cachedLabel={copy.cached}
+                uncachedLabel={copy.uncached}
+                outputLabel={copy.output}
+                emptyLabel={copy.empty}
+                footer={`${copy.allTimeDeepseek}: ${compact(allTimeDeepseekFlashUsage.tokens)} · ${usd(allTimeDeepseekFlashUsage.costUsd)}`}
+              />
+            </div>
+          </motion.div>
         </motion.div>
 
         {data.totals.undatedTokens > 0 && (
@@ -954,7 +1341,7 @@ export default function TokenmaxxingPage() {
                     rank={index}
                     color={providerColor(row.provider)}
                     name={row.label}
-                    sessions={row.sessions}
+                    sessions={isDynamicPeriod ? null : row.sessions}
                     tokens={row.tokens}
                     cachedInput={row.cachedInput}
                     uncachedInput={row.uncachedInput}
@@ -974,7 +1361,7 @@ export default function TokenmaxxingPage() {
                     badge={row.label}
                     badgeColor={providerColor(row.provider)}
                     meta={`${copy.lastUsed} ${shortDate(`${row.lastUsed}T00:00:00.000Z`)}`}
-                    sessions={row.sessions}
+                    sessions={isDynamicPeriod ? null : row.sessions}
                     tokens={row.tokens}
                     cachedInput={row.cachedInput}
                     uncachedInput={row.uncachedInput}
@@ -1132,6 +1519,156 @@ export default function TokenmaxxingPage() {
           </p>
         </motion.div>
       </div>
+    </div>
+  );
+}
+
+/* ── Focused agent usage cards ───────────────────────────── */
+function UsageMixBar({
+  usage,
+  cachedLabel,
+  uncachedLabel,
+  outputLabel,
+}: {
+  usage: UsageTotals;
+  cachedLabel: string;
+  uncachedLabel: string;
+  outputLabel: string;
+}) {
+  const segments = [
+    { label: cachedLabel, value: usage.cachedInput, color: "#d97706" },
+    { label: uncachedLabel, value: usage.uncachedInput, color: ink },
+    { label: outputLabel, value: usage.output, color: neutralColor },
+  ];
+  const total = Math.max(usage.tokens, 1);
+  const ariaLabel = segments
+    .map((segment) => `${segment.label}: ${((segment.value / total) * 100).toFixed(1)}%`)
+    .join(", ");
+
+  return (
+    <div className="mt-4">
+      <div
+        role="img"
+        aria-label={ariaLabel}
+        className="flex h-2 overflow-hidden rounded-full"
+        style={{ background: "#f4f4f5" }}
+      >
+        {segments.map((segment) =>
+          segment.value > 0 ? (
+            <span
+              key={segment.label}
+              aria-hidden="true"
+              className="block h-full"
+              style={{ width: `${(segment.value / total) * 100}%`, background: segment.color }}
+            />
+          ) : null,
+        )}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+        {segments.map((segment) => (
+          <span key={segment.label} className="flex items-center gap-1.5 text-[11px]" style={{ color: mutedInk }}>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: segment.color }} aria-hidden="true" />
+            {segment.label}: {compact(segment.value)}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AgentUsageCard({
+  title,
+  help,
+  color,
+  usage,
+  costText,
+  rowsTitle,
+  rows,
+  cachedLabel,
+  uncachedLabel,
+  outputLabel,
+  emptyLabel,
+  footer,
+}: {
+  title: string;
+  help: string;
+  color: string;
+  usage: UsageTotals;
+  costText: string;
+  rowsTitle: string;
+  rows: { label: string; detail?: string; tokens: number }[];
+  cachedLabel: string;
+  uncachedLabel: string;
+  outputLabel: string;
+  emptyLabel: string;
+  footer?: string;
+}) {
+  return (
+    <div className="rounded-xl p-4" style={{ border: `1px solid ${borderTone}`, background: "#ffffff" }}>
+      <div className="flex items-start gap-2.5">
+        <span className="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0" style={{ background: color }} aria-hidden="true" />
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold" style={{ color: ink }}>
+            {title}
+          </h3>
+          <p className="mt-1 text-xs leading-snug" style={{ color: mutedInk }}>
+            {help}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-3xl font-semibold" style={{ color: ink, fontVariantNumeric: "tabular-nums" }}>
+            {compact(usage.tokens)}
+          </p>
+          <p className="mt-1 text-[11px]" style={{ color: mutedInk }}>
+            {costText}
+          </p>
+        </div>
+        <p className="text-right text-[11px]" style={{ color: mutedInk, fontVariantNumeric: "tabular-nums" }}>
+          {outputLabel}: {compact(usage.output)}
+        </p>
+      </div>
+
+      <UsageMixBar usage={usage} cachedLabel={cachedLabel} uncachedLabel={uncachedLabel} outputLabel={outputLabel} />
+
+      <div className="mt-4 pt-3" style={{ borderTop: `1px solid ${borderTone}` }}>
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em]" style={{ color: mutedInk }}>
+          {rowsTitle}
+        </p>
+        {rows.length === 0 ? (
+          <p className="mt-2 text-xs" style={{ color: mutedInk }}>
+            {emptyLabel}
+          </p>
+        ) : (
+          <ul className="mt-2 flex flex-col gap-2">
+            {rows.map((row) => (
+              <li key={`${row.label}-${row.detail ?? ""}`} className="flex items-baseline justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-medium" style={{ color: ink }}>
+                    {row.label}
+                  </p>
+                  {row.detail && (
+                    <p className="truncate text-[11px]" style={{ color: mutedInk }}>
+                      {row.detail}
+                    </p>
+                  )}
+                </div>
+                <span className="shrink-0 text-xs font-semibold" style={{ color: ink, fontVariantNumeric: "tabular-nums" }}>
+                  {compact(row.tokens)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {footer && (
+        <p className="mt-3 text-[11px] leading-snug" style={{ color: mutedInk }}>
+          {footer}
+        </p>
+      )}
     </div>
   );
 }
@@ -1323,20 +1860,43 @@ function StackedArea({
 
   const cumulative = new Array<number>(count).fill(0);
   const areas: { key: string; color: string; d: string }[] = [];
+  const singleBars: { key: string; color: string; x: number; y: number; width: number; height: number }[] = [];
 
-  for (const entry of chart.series) {
-    const topPoints: Point[] = [];
-    const bottomPoints: Point[] = [];
-    for (let index = 0; index < count; index += 1) {
-      const base = cumulative[index];
-      const value = entry.values[index] ?? 0;
-      topPoints.push({ x: xAt(index), y: yAt(base + value) });
-      bottomPoints.push({ x: xAt(index), y: yAt(base) });
-      cumulative[index] = base + value;
+  if (count === 1) {
+    const barWidth = 56;
+    const x = xAt(0) - barWidth / 2;
+    let base = 0;
+    for (const entry of chart.series) {
+      const value = entry.values[0] ?? 0;
+      if (value > 0) {
+        const yTop = yAt(base + value);
+        const yBottom = yAt(base);
+        singleBars.push({
+          key: entry.key,
+          color: entry.color,
+          x,
+          y: yTop,
+          width: barWidth,
+          height: Math.max(1, yBottom - yTop),
+        });
+      }
+      base += value;
     }
-    const topPath = smoothPath(topPoints);
-    const bottomPath = smoothPath([...bottomPoints].reverse()).replace(/^M/, "L");
-    areas.push({ key: entry.key, color: entry.color, d: `${topPath} ${bottomPath} Z` });
+  } else {
+    for (const entry of chart.series) {
+      const topPoints: Point[] = [];
+      const bottomPoints: Point[] = [];
+      for (let index = 0; index < count; index += 1) {
+        const base = cumulative[index];
+        const value = entry.values[index] ?? 0;
+        topPoints.push({ x: xAt(index), y: yAt(base + value) });
+        bottomPoints.push({ x: xAt(index), y: yAt(base) });
+        cumulative[index] = base + value;
+      }
+      const topPath = smoothPath(topPoints);
+      const bottomPath = smoothPath([...bottomPoints].reverse()).replace(/^M/, "L");
+      areas.push({ key: entry.key, color: entry.color, d: `${topPath} ${bottomPath} Z` });
+    }
   }
 
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => ({
@@ -1402,17 +1962,32 @@ function StackedArea({
           </g>
         ))}
 
-        {areas.map((area) => (
-          <path
-            key={area.key}
-            d={area.d}
-            fill={area.color}
-            fillOpacity={0.35}
-            stroke={area.color}
-            strokeWidth={2}
-            strokeLinejoin="round"
-          />
-        ))}
+        {count === 1
+          ? singleBars.map((bar) => (
+              <rect
+                key={bar.key}
+                x={bar.x}
+                y={bar.y}
+                width={bar.width}
+                height={bar.height}
+                fill={bar.color}
+                fillOpacity={0.55}
+                stroke={bar.color}
+                strokeWidth={1.5}
+                rx={2}
+              />
+            ))
+          : areas.map((area) => (
+              <path
+                key={area.key}
+                d={area.d}
+                fill={area.color}
+                fillOpacity={0.35}
+                stroke={area.color}
+                strokeWidth={2}
+                strokeLinejoin="round"
+              />
+            ))}
 
         {xLabelIndexes.map((index) => (
           <text
