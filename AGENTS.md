@@ -61,5 +61,5 @@ const lineReveal = { hidden: { scaleX: 0, originX: 0 }, visible: { scaleX: 1, ..
 - `.gitignore` incluye `.next/` y `node_modules/`
 ## Tokenmaxxing
 - Manual refresh: `bun scripts/tokenmaxxing/index.ts`; writes `src/data/tokenmaxxing.json`.
-- Paseo schedule `tokenmaxxing-daily-refresh` (`9d69fcf0`) runs the refresh daily at 23:30 America/Caracas with `pi/opencode-go/deepseek-v4.1-flash`; it is intentionally local-only: no commit, push, or deploy.
+- Paseo schedule `tokenmaxxing-daily-refresh` (`9d69fcf0`) runs `scripts/tokenmaxxing-daily-sync.sh` daily at 23:30 America/Caracas with `pi/opencode-go/deepseek-v4.1-flash`; the script refreshes the snapshot, commits only `src/data/tokenmaxxing.json`, and pushes `main` so Vercel deploys the updated page. It skips when the branch is not `main` or local `main` differs from `origin/main`, and refuses to push if the remote moved during generation.
 - The old launchd job `dev.roviedo.tokenmaxxing` was disabled because macOS blocked launchd access to `~/Documents` with `Operation not permitted`; do not re-enable it without resolving that permission boundary and reviewing its commit/push behavior.
