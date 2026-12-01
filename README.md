@@ -12,9 +12,10 @@ Portfolio de **Rafael Oviedo** — Full Stack Developer · AI Agent Engineer · 
 |---------|-------------|-------|--------|
 | 🏆 [Tropico Wallet](https://tropico.vercel.app) | Wallet Solana USDC ↔ Pago Móvil VE + agente IA — **#1 Venezuela · #28 Global** · Dev3pack 2026 | Solana · Anchor · Next.js | Live |
 | 🤖 [Llave](https://github.com/raor00/llave) | Marketplace de alquiler con agente IA — Platanus · Anthropic 2026 | Claude API · Next.js | Hackathon |
+| 🥈 [Fiapact](https://fiapact.vercel.app) | Crédito productivo auditable on-chain — **#2 Dev3Pack Solana · 2ª edición 2026** | Solana · Anchor · Next.js · PWA | Demo |
 | ⚙️ [COPS Platform](https://github.com/raor00/cops-platform) | Tickets y operación de soporte — tesis en producción | Next.js · Supabase | En uso |
-| 📱 [iParts Platform](https://app.ipartsve.com) | ERP de taller: lote → taller → QA → venta → garantía | Next.js · NestJS · Prisma · PostgreSQL | Live |
-| 🏬 [Invictus ERP](https://github.com/raor00/invictus-erp) | ERP de tienda en tiempo real | Next.js · Convex | Privado |
+| 🔒 iParts Platform | ERP operativo en producción. Detalles bajo confidencialidad | Next.js · NestJS · Prisma · PostgreSQL | Privado |
+| 🏬 Alquadre | ERP white-label multi-tenant para retail — USD 800k+/mes | Next.js · PostgreSQL · Prisma | Live |
 | 💸 [Churupitos](https://app.churupitos.com) | Finanzas personales para Venezuela (USD / Bs / USDT) | React · NestJS · PWA | Live |
 
 ---
@@ -60,6 +61,7 @@ Variables opcionales: `CONTACT_EMAIL`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`.
 ## Logros
 
 - 🏆 **Dev3pack Global Hackathon 2026** — Tropico Wallet — #1 Venezuela · Top 9 LATAM · #28 de 386
+- 🥈 **Dev3Pack Solana — 2ª edición 2026** — Fiapact — #2
 - 🤖 **Platanus · Anthropic Hackathon 2026** — Llave
 - 🥈 **GitHub Copilot Dev Days**
 - 🎓 Tesis en producción — COPS Platform en COP'S Electronics
