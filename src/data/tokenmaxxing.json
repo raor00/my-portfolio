@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-12T03:30:17.923Z",
+  "generatedAt": "2026-12-13T03:30:15.011Z",
   "timezone": "America/Caracas",
   "firstUsageDate": "2026-03-18",
   "totals": {
-    "processedTokens": 72215213231,
-    "cachedInput": 69131836264,
-    "uncachedInput": 2844954311,
-    "output": 238422656,
-    "costUsd": 16002.01,
-    "cacheSavingsUsd": 78998.4,
-    "sessions": 2636,
+    "processedTokens": 72991893096,
+    "cachedInput": 69893731209,
+    "uncachedInput": 2857775638,
+    "output": 240386249,
+    "costUsd": 16198.23,
+    "cacheSavingsUsd": 81470.88,
+    "sessions": 2686,
     "undatedTokens": 4665882694,
     "undatedCostUsd": 3945.01
   },
@@ -9188,22 +9188,22 @@
     },
     {
       "date": "2026-12-11",
-      "cachedInput": 1888836462,
-      "uncachedInput": 47686474,
-      "output": 6558421,
+      "cachedInput": 1980925553,
+      "uncachedInput": 49815954,
+      "output": 6838889,
       "providers": {
         "anthropic": {
-          "tokens": 444310161,
-          "cachedInput": 435335214,
-          "uncachedInput": 7409079,
-          "output": 1565868,
-          "costUsd": 117.42
+          "tokens": 454893651,
+          "cachedInput": 445849713,
+          "uncachedInput": 7456324,
+          "output": 1587614,
+          "costUsd": 120.2
         },
         "devin": {
-          "tokens": 622128584,
-          "cachedInput": 594194624,
-          "uncachedInput": 25816569,
-          "output": 2117391,
+          "tokens": 664103406,
+          "cachedInput": 634607616,
+          "uncachedInput": 27250476,
+          "output": 2245314,
           "costUsd": 0
         },
         "lyber": {
@@ -9218,34 +9218,34 @@
           "cachedInput": 94957696,
           "uncachedInput": 1621712,
           "output": 134635,
-          "costUsd": 7.42
+          "costUsd": 34.09
         },
         "opencode-go": {
-          "tokens": 776085801,
-          "cachedInput": 760677888,
-          "uncachedInput": 12699561,
-          "output": 2708352,
-          "costUsd": 11.62
+          "tokens": 818026528,
+          "cachedInput": 801839488,
+          "uncachedInput": 13347889,
+          "output": 2839151,
+          "costUsd": 12.22
         }
       },
       "models": [
         {
           "provider": "opencode-go",
           "model": "deepseek-v4.1-flash",
-          "tokens": 776085801,
-          "cachedInput": 760677888,
-          "uncachedInput": 12699561,
-          "output": 2708352,
-          "costUsd": 11.62
+          "tokens": 818026528,
+          "cachedInput": 801839488,
+          "uncachedInput": 13347889,
+          "output": 2839151,
+          "costUsd": 12.22
         },
         {
           "provider": "anthropic",
           "model": "claude-opus-5-5",
-          "tokens": 262742587,
-          "cachedInput": 258085049,
-          "uncachedInput": 4012815,
-          "output": 644723,
-          "costUsd": 84.57
+          "tokens": 273326077,
+          "cachedInput": 268599548,
+          "uncachedInput": 4060060,
+          "output": 666469,
+          "costUsd": 87.35
         },
         {
           "provider": "devin",
@@ -9277,10 +9277,10 @@
         {
           "provider": "devin",
           "model": "swe-2-1-priority",
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
+          "tokens": 287499142,
+          "cachedInput": 275653888,
+          "uncachedInput": 10916099,
+          "output": 929155,
           "costUsd": 0
         },
         {
@@ -9317,7 +9317,90 @@
           "cachedInput": 272207861,
           "uncachedInput": 5017976,
           "output": 1055780,
-          "costUsd": 40.27
+          "costUsd": 66.94
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "cachedInput": 669805854,
+      "uncachedInput": 10691847,
+      "output": 1683125,
+      "providers": {
+        "anthropic": {
+          "tokens": 569294720,
+          "cachedInput": 562310014,
+          "uncachedInput": 5729533,
+          "output": 1255173,
+          "costUsd": 165.45
+        },
+        "devin": {
+          "tokens": 58807799,
+          "cachedInput": 54538272,
+          "uncachedInput": 4032905,
+          "output": 236622,
+          "costUsd": 0
+        },
+        "lyber": {
+          "tokens": 2911794,
+          "cachedInput": 2761216,
+          "uncachedInput": 121087,
+          "output": 29491,
+          "costUsd": 0
+        },
+        "opencode-go": {
+          "tokens": 51166513,
+          "cachedInput": 50196352,
+          "uncachedInput": 808322,
+          "output": 161839,
+          "costUsd": 0.74
+        }
+      },
+      "models": [
+        {
+          "provider": "opencode-go",
+          "model": "deepseek-v4.1-flash",
+          "tokens": 51166513,
+          "cachedInput": 50196352,
+          "uncachedInput": 808322,
+          "output": 161839,
+          "costUsd": 0.74
+        },
+        {
+          "provider": "anthropic",
+          "model": "claude-opus-5-5",
+          "tokens": 566818005,
+          "cachedInput": 560002514,
+          "uncachedInput": 5574735,
+          "output": 1240756,
+          "costUsd": 164.69
+        },
+        {
+          "provider": "lyber",
+          "model": "deepseek-v4.1-flash-1017-abliterated",
+          "tokens": 2303297,
+          "cachedInput": 2234752,
+          "uncachedInput": 48169,
+          "output": 20376,
+          "costUsd": 0
+        },
+        {
+          "provider": "devin",
+          "model": "swe-2-1-priority",
+          "tokens": 58807799,
+          "cachedInput": 54538272,
+          "uncachedInput": 4032905,
+          "output": 236622,
+          "costUsd": 0
+        },
+        {
+          "provider": "other",
+          "model": "other",
+          "tokens": 3085212,
+          "cachedInput": 2833964,
+          "uncachedInput": 227716,
+          "output": 23532,
+          "costUsd": 0.76
         }
       ]
     }
@@ -9333,16 +9416,16 @@
     {
       "provider": "opencode-go",
       "model": "deepseek-v4.1-flash",
-      "tokens": 13253373089,
-      "costUsd": 187.71,
-      "lastUsed": "2026-12-11"
+      "tokens": 13346480329,
+      "costUsd": 189.04,
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "anthropic",
       "model": "claude-opus-5-5",
-      "tokens": 8663376465,
-      "costUsd": 4661.09,
-      "lastUsed": "2026-12-11"
+      "tokens": 9240777960,
+      "costUsd": 4828.55,
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "nan",
@@ -9396,9 +9479,9 @@
     {
       "provider": "anthropic",
       "model": "claude-sonnet-5-5",
-      "tokens": 1268066093,
-      "costUsd": 368.08,
-      "lastUsed": "2026-12-11"
+      "tokens": 1270542808,
+      "costUsd": 368.84,
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "nan",
@@ -9466,9 +9549,9 @@
     {
       "provider": "lyber",
       "model": "deepseek-v4.1-flash-1017-abliterated",
-      "tokens": 444731186,
+      "tokens": 447034483,
       "costUsd": 0,
-      "lastUsed": "2026-12-11"
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "anthropic",
@@ -9483,6 +9566,13 @@
       "tokens": 351514572,
       "costUsd": 285.53,
       "lastUsed": "2026-08-21"
+    },
+    {
+      "provider": "devin",
+      "model": "swe-2-1-priority",
+      "tokens": 346306941,
+      "costUsd": 0,
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "opencode-go",
@@ -9504,13 +9594,6 @@
       "tokens": 295544148,
       "costUsd": 0,
       "lastUsed": "2026-11-26"
-    },
-    {
-      "provider": "devin",
-      "model": "swe-2-1-priority",
-      "tokens": 245524320,
-      "costUsd": 0,
-      "lastUsed": "2026-12-11"
     },
     {
       "provider": "nan",
@@ -9648,15 +9731,15 @@
     {
       "provider": "lyber",
       "model": "kimi-k31-pro-abliterated",
-      "tokens": 45685318,
+      "tokens": 46293815,
       "costUsd": 0,
-      "lastUsed": "2026-11-30"
+      "lastUsed": "2026-12-12"
     },
     {
       "provider": "openai",
       "model": "gpt-6.3-astra",
       "tokens": 37115259,
-      "costUsd": 0,
+      "costUsd": 26.67,
       "lastUsed": "2026-12-11"
     },
     {
@@ -9911,31 +9994,31 @@
         {
           "provider": "opencode-go",
           "label": "OpenCode Go",
-          "sessions": 188,
-          "tokens": 3312722207,
-          "cachedInput": 3255276406,
-          "uncachedInput": 45835965,
-          "output": 11609836,
-          "costUsd": 47.21
+          "sessions": 195,
+          "tokens": 3405767261,
+          "cachedInput": 3346603638,
+          "uncachedInput": 47261665,
+          "output": 11901958,
+          "costUsd": 48.54
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
-          "sessions": 48,
-          "tokens": 920468608,
-          "cachedInput": 899165937,
-          "uncachedInput": 18573023,
-          "output": 2729648,
-          "costUsd": 288.84
+          "sessions": 88,
+          "tokens": 1500346818,
+          "cachedInput": 1471990450,
+          "uncachedInput": 24349801,
+          "output": 4006567,
+          "costUsd": 457.06
         },
         {
           "provider": "devin",
           "label": "Devin",
           "sessions": 34,
-          "tokens": 886243636,
-          "cachedInput": 842644352,
-          "uncachedInput": 40498012,
-          "output": 3101272,
+          "tokens": 987026257,
+          "cachedInput": 937595616,
+          "uncachedInput": 45964824,
+          "output": 3465817,
           "costUsd": 0
         },
         {
@@ -9946,16 +10029,16 @@
           "cachedInput": 266084352,
           "uncachedInput": 6346255,
           "output": 318201,
-          "costUsd": 35.82
+          "costUsd": 62.49
         },
         {
           "provider": "lyber",
           "label": "lyber.ai",
-          "sessions": 3,
-          "tokens": 24125154,
-          "cachedInput": 21219968,
-          "uncachedInput": 2725176,
-          "output": 180010,
+          "sessions": 5,
+          "tokens": 27036948,
+          "cachedInput": 23981184,
+          "uncachedInput": 2846263,
+          "output": 209501,
           "costUsd": 0
         }
       ],
@@ -9964,37 +10047,37 @@
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "deepseek-v4.1-flash",
-          "sessions": 188,
-          "tokens": 3312722207,
-          "cachedInput": 3255276406,
-          "uncachedInput": 45835965,
-          "output": 11609836,
-          "costUsd": 47.21,
-          "lastUsed": "2026-12-11"
+          "sessions": 195,
+          "tokens": 3405767261,
+          "cachedInput": 3346603638,
+          "uncachedInput": 47261665,
+          "output": 11901958,
+          "costUsd": 48.54,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-opus-5-5",
-          "sessions": 23,
-          "tokens": 736309967,
-          "cachedInput": 719615949,
-          "uncachedInput": 14909457,
-          "output": 1784561,
-          "costUsd": 254.16,
-          "lastUsed": "2026-12-11"
+          "sessions": 62,
+          "tokens": 1313711462,
+          "cachedInput": 1290132962,
+          "uncachedInput": 20531437,
+          "output": 3047063,
+          "costUsd": 421.62,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "devin",
           "label": "Devin",
           "model": "swe-2-1-priority",
           "sessions": 5,
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
+          "tokens": 346306941,
+          "cachedInput": 330192160,
+          "uncachedInput": 14949004,
+          "output": 1165777,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "openai",
@@ -10024,13 +10107,13 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-sonnet-5-5",
-          "sessions": 14,
-          "tokens": 174076402,
-          "cachedInput": 170291965,
-          "uncachedInput": 2972749,
-          "output": 811688,
-          "costUsd": 32.58,
-          "lastUsed": "2026-12-11"
+          "sessions": 15,
+          "tokens": 176553117,
+          "cachedInput": 172599465,
+          "uncachedInput": 3127547,
+          "output": 826105,
+          "costUsd": 33.34,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "devin",
@@ -10077,20 +10160,20 @@
           "cachedInput": 35956608,
           "uncachedInput": 1064346,
           "output": 94305,
-          "costUsd": 0,
+          "costUsd": 26.67,
           "lastUsed": "2026-12-11"
         },
         {
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "deepseek-v4.1-flash-1017-abliterated",
-          "sessions": 3,
-          "tokens": 24125154,
-          "cachedInput": 21219968,
-          "uncachedInput": 2725176,
-          "output": 180010,
+          "sessions": 4,
+          "tokens": 26428451,
+          "cachedInput": 23454720,
+          "uncachedInput": 2773345,
+          "output": 200386,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "devin",
@@ -10139,6 +10222,18 @@
           "output": 19849,
           "costUsd": 1.9,
           "lastUsed": "2026-12-11"
+        },
+        {
+          "provider": "lyber",
+          "label": "lyber.ai",
+          "model": "kimi-k31-pro-abliterated",
+          "sessions": 1,
+          "tokens": 608497,
+          "cachedInput": 526464,
+          "uncachedInput": 72918,
+          "output": 9115,
+          "costUsd": 0,
+          "lastUsed": "2026-12-12"
         }
       ]
     },
@@ -10147,42 +10242,42 @@
         {
           "provider": "opencode-go",
           "label": "OpenCode Go",
-          "sessions": 690,
-          "tokens": 11131087132,
-          "cachedInput": 10913445652,
-          "uncachedInput": 182040096,
-          "output": 35601384,
-          "costUsd": 254.75
+          "sessions": 691,
+          "tokens": 10074090891,
+          "cachedInput": 9874717332,
+          "uncachedInput": 164813029,
+          "output": 34560530,
+          "costUsd": 242.1
         },
         {
           "provider": "nan",
           "label": "nan",
-          "sessions": 226,
-          "tokens": 7406789348,
-          "cachedInput": 7250464432,
-          "uncachedInput": 138169467,
-          "output": 18155449,
-          "costUsd": 138.74
+          "sessions": 204,
+          "tokens": 5987655392,
+          "cachedInput": 5867556332,
+          "uncachedInput": 105265134,
+          "output": 14833926,
+          "costUsd": 112.26
+        },
+        {
+          "provider": "anthropic",
+          "label": "Anthropic",
+          "sessions": 359,
+          "tokens": 4867561628,
+          "cachedInput": 4557900048,
+          "uncachedInput": 293359425,
+          "output": 16302155,
+          "costUsd": 2302.23
         },
         {
           "provider": "devin",
           "label": "Devin",
           "sessions": 103,
-          "tokens": 4656085096,
-          "cachedInput": 4440938080,
-          "uncachedInput": 198224785,
-          "output": 16922231,
+          "tokens": 4756867717,
+          "cachedInput": 4535889344,
+          "uncachedInput": 203691597,
+          "output": 17286776,
           "costUsd": 0
-        },
-        {
-          "provider": "anthropic",
-          "label": "Anthropic",
-          "sessions": 357,
-          "tokens": 4543926687,
-          "cachedInput": 4223784098,
-          "uncachedInput": 303808984,
-          "output": 16333605,
-          "costUsd": 2260.76
         },
         {
           "provider": "openai",
@@ -10192,7 +10287,7 @@
           "cachedInput": 646557184,
           "uncachedInput": 14770327,
           "output": 947757,
-          "costUsd": 102.16
+          "costUsd": 128.83
         },
         {
           "provider": "xai",
@@ -10208,10 +10303,10 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "sessions": 15,
-          "tokens": 156525368,
-          "cachedInput": 149753600,
-          "uncachedInput": 6122192,
-          "output": 649576,
+          "tokens": 151553198,
+          "cachedInput": 145196928,
+          "uncachedInput": 5720181,
+          "output": 636089,
           "costUsd": 0
         },
         {
@@ -10230,37 +10325,37 @@
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "deepseek-v4.1-flash",
-          "sessions": 644,
-          "tokens": 10806362446,
-          "cachedInput": 10597142518,
-          "uncachedInput": 174717353,
-          "output": 34502575,
-          "costUsd": 157.4,
-          "lastUsed": "2026-12-11"
+          "sessions": 645,
+          "tokens": 9749366205,
+          "cachedInput": 9558414198,
+          "uncachedInput": 157490286,
+          "output": 33461721,
+          "costUsd": 144.75,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
           "label": "nan",
           "model": "deepseek-v4-flash",
-          "sessions": 209,
-          "tokens": 7051879965,
-          "cachedInput": 6928593696,
-          "uncachedInput": 105900193,
-          "output": 17386076,
-          "costUsd": 94.2,
+          "sessions": 188,
+          "tokens": 5647846140,
+          "cachedInput": 5558946588,
+          "uncachedInput": 74811128,
+          "output": 14088424,
+          "costUsd": 72.7,
           "lastUsed": "2026-11-18"
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-opus-5-5",
-          "sessions": 70,
-          "tokens": 3693985143,
-          "cachedInput": 3457351854,
-          "uncachedInput": 225281319,
-          "output": 11351970,
-          "costUsd": 1989.51,
-          "lastUsed": "2026-12-11"
+          "sessions": 108,
+          "tokens": 4064332453,
+          "cachedInput": 3833664053,
+          "uncachedInput": 218893903,
+          "output": 11774497,
+          "costUsd": 2041.29,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "devin",
@@ -10290,13 +10385,13 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-sonnet-5-5",
-          "sessions": 163,
-          "tokens": 732548654,
-          "cachedInput": 696448208,
-          "uncachedInput": 32326581,
-          "output": 3773865,
-          "costUsd": 188.19,
-          "lastUsed": "2026-12-11"
+          "sessions": 144,
+          "tokens": 701648157,
+          "cachedInput": 667666910,
+          "uncachedInput": 30422007,
+          "output": 3559240,
+          "costUsd": 178.41,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "openai",
@@ -10323,6 +10418,18 @@
           "lastUsed": "2026-11-18"
         },
         {
+          "provider": "devin",
+          "label": "Devin",
+          "model": "swe-2-1-priority",
+          "sessions": 5,
+          "tokens": 346306941,
+          "cachedInput": 330192160,
+          "uncachedInput": 14949004,
+          "output": 1165777,
+          "costUsd": 0,
+          "lastUsed": "2026-12-12"
+        },
+        {
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "glm-5.3",
@@ -10345,18 +10452,6 @@
           "output": 1154814,
           "costUsd": 0,
           "lastUsed": "2026-11-26"
-        },
-        {
-          "provider": "devin",
-          "label": "Devin",
-          "model": "swe-2-1-priority",
-          "sessions": 5,
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
-          "costUsd": 0,
-          "lastUsed": "2026-12-11"
         },
         {
           "provider": "devin",
@@ -10423,24 +10518,24 @@
           "label": "nan",
           "model": "glm5.3",
           "sessions": 4,
-          "tokens": 127875464,
-          "cachedInput": 112906496,
-          "uncachedInput": 14808909,
-          "output": 160059,
-          "costUsd": 44.54,
+          "tokens": 114045214,
+          "cachedInput": 100847936,
+          "uncachedInput": 13050738,
+          "output": 146540,
+          "costUsd": 39.56,
           "lastUsed": "2026-11-18"
         },
         {
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "deepseek-v4.1-flash-1017-abliterated",
-          "sessions": 12,
-          "tokens": 114987225,
-          "cachedInput": 109104896,
-          "uncachedInput": 5316102,
-          "output": 566227,
+          "sessions": 11,
+          "tokens": 109406558,
+          "cachedInput": 104021760,
+          "uncachedInput": 4841173,
+          "output": 543625,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "devin",
@@ -10467,28 +10562,28 @@
           "lastUsed": "2026-11-24"
         },
         {
-          "provider": "anthropic",
-          "label": "Anthropic",
-          "model": "claude-haiku-5-5",
-          "sessions": 79,
-          "tokens": 55925343,
-          "cachedInput": 48965898,
-          "uncachedInput": 6103734,
-          "output": 855711,
-          "costUsd": 1.68,
-          "lastUsed": "2026-12-11"
-        },
-        {
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "kimi-k31-pro-abliterated",
-          "sessions": 4,
-          "tokens": 41538143,
-          "cachedInput": 40648704,
-          "uncachedInput": 806090,
-          "output": 83349,
+          "sessions": 5,
+          "tokens": 42146640,
+          "cachedInput": 41175168,
+          "uncachedInput": 879008,
+          "output": 92464,
           "costUsd": 0,
-          "lastUsed": "2026-11-30"
+          "lastUsed": "2026-12-12"
+        },
+        {
+          "provider": "anthropic",
+          "label": "Anthropic",
+          "model": "claude-haiku-5-5",
+          "sessions": 62,
+          "tokens": 40113471,
+          "cachedInput": 35550947,
+          "uncachedInput": 3946165,
+          "output": 616359,
+          "costUsd": 1.16,
+          "lastUsed": "2026-12-11"
         },
         {
           "provider": "openai",
@@ -10499,7 +10594,7 @@
           "cachedInput": 35956608,
           "uncachedInput": 1064346,
           "output": 94305,
-          "costUsd": 0,
+          "costUsd": 26.67,
           "lastUsed": "2026-12-11"
         },
         {
@@ -10659,18 +10754,6 @@
           "lastUsed": "2026-11-30"
         },
         {
-          "provider": "nan",
-          "label": "nan",
-          "model": "mimo-v2.6-flash",
-          "sessions": 1,
-          "tokens": 1269881,
-          "cachedInput": 1202432,
-          "uncachedInput": 57097,
-          "output": 10352,
-          "costUsd": 0,
-          "lastUsed": "2026-11-12"
-        },
-        {
           "provider": "devin",
           "label": "Devin",
           "model": "swe-2-1-medium-lightning",
@@ -10795,41 +10878,41 @@
         {
           "provider": "opencode-go",
           "label": "OpenCode Go",
-          "sessions": 746,
-          "tokens": 13760095744,
-          "cachedInput": 13483728592,
-          "uncachedInput": 235686444,
-          "output": 40680708,
-          "costUsd": 297.05
+          "sessions": 754,
+          "tokens": 13853202984,
+          "cachedInput": 13575086544,
+          "uncachedInput": 237143094,
+          "output": 40973346,
+          "costUsd": 298.39
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
-          "sessions": 667,
-          "tokens": 10160178696,
-          "cachedInput": 9506748154,
-          "uncachedInput": 610111817,
-          "output": 43318725,
-          "costUsd": 5234.12
+          "sessions": 707,
+          "tokens": 10740056906,
+          "cachedInput": 10079572667,
+          "uncachedInput": 615888595,
+          "output": 44595644,
+          "costUsd": 5402.34
         },
         {
           "provider": "xai",
           "label": "Grok",
           "sessions": 183,
-          "tokens": 5384274689,
-          "cachedInput": 5121277056,
-          "uncachedInput": 251112305,
-          "output": 11885328,
-          "costUsd": 3084.6
+          "tokens": 5365581824,
+          "cachedInput": 5103903360,
+          "uncachedInput": 249830470,
+          "output": 11847994,
+          "costUsd": 3073.13
         },
         {
           "provider": "devin",
           "label": "Devin",
           "sessions": 103,
-          "tokens": 4656085096,
-          "cachedInput": 4440938080,
-          "uncachedInput": 198224785,
-          "output": 16922231,
+          "tokens": 4756867717,
+          "cachedInput": 4535889344,
+          "uncachedInput": 203691597,
+          "output": 17286776,
           "costUsd": 0
         },
         {
@@ -10840,16 +10923,16 @@
           "cachedInput": 663177984,
           "uncachedInput": 15695969,
           "output": 1026872,
-          "costUsd": 108.94
+          "costUsd": 135.61
         },
         {
           "provider": "lyber",
           "label": "lyber.ai",
-          "sessions": 18,
-          "tokens": 490416504,
-          "cachedInput": 433005696,
-          "uncachedInput": 55899525,
-          "output": 1511283,
+          "sessions": 20,
+          "tokens": 493328298,
+          "cachedInput": 435766912,
+          "uncachedInput": 56020612,
+          "output": 1540774,
           "costUsd": 0
         },
         {
@@ -10890,25 +10973,25 @@
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "deepseek-v4.1-flash",
-          "sessions": 692,
-          "tokens": 13253373089,
-          "cachedInput": 13004714674,
-          "uncachedInput": 209678470,
-          "output": 38979945,
-          "costUsd": 187.71,
-          "lastUsed": "2026-12-11"
+          "sessions": 700,
+          "tokens": 13346480329,
+          "cachedInput": 13096072626,
+          "uncachedInput": 211135120,
+          "output": 39272583,
+          "costUsd": 189.04,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-opus-5-5",
-          "sessions": 106,
-          "tokens": 8663376465,
-          "cachedInput": 8148715864,
-          "uncachedInput": 480421288,
-          "output": 34239313,
-          "costUsd": 4661.09,
-          "lastUsed": "2026-12-11"
+          "sessions": 145,
+          "tokens": 9240777960,
+          "cachedInput": 8719232877,
+          "uncachedInput": 486043268,
+          "output": 35501815,
+          "costUsd": 4828.55,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -10927,11 +11010,11 @@
           "label": "Grok",
           "model": "grok-4.6",
           "sessions": 88,
-          "tokens": 2711000655,
-          "cachedInput": 2577711360,
-          "uncachedInput": 126894318,
-          "output": 6394977,
-          "costUsd": 1581.01,
+          "tokens": 2692307790,
+          "cachedInput": 2560337664,
+          "uncachedInput": 125612483,
+          "output": 6357643,
+          "costUsd": 1569.54,
           "lastUsed": "2026-10-20"
         },
         {
@@ -10986,13 +11069,13 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-sonnet-5-5",
-          "sessions": 378,
-          "tokens": 1268066093,
-          "cachedInput": 1189749638,
-          "uncachedInput": 71206258,
-          "output": 7110197,
-          "costUsd": 368.08,
-          "lastUsed": "2026-12-11"
+          "sessions": 379,
+          "tokens": 1270542808,
+          "cachedInput": 1192057138,
+          "uncachedInput": 71361056,
+          "output": 7124614,
+          "costUsd": 368.84,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -11034,13 +11117,25 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "deepseek-v4.1-flash-1017-abliterated",
-          "sessions": 15,
-          "tokens": 444731186,
-          "cachedInput": 389072000,
-          "uncachedInput": 54241380,
-          "output": 1417806,
+          "sessions": 16,
+          "tokens": 447034483,
+          "cachedInput": 391306752,
+          "uncachedInput": 54289549,
+          "output": 1438182,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
+        },
+        {
+          "provider": "devin",
+          "label": "Devin",
+          "model": "swe-2-1-priority",
+          "sessions": 5,
+          "tokens": 346306941,
+          "cachedInput": 330192160,
+          "uncachedInput": 14949004,
+          "output": 1165777,
+          "costUsd": 0,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "opencode-go",
@@ -11065,18 +11160,6 @@
           "output": 1154814,
           "costUsd": 0,
           "lastUsed": "2026-11-26"
-        },
-        {
-          "provider": "devin",
-          "label": "Devin",
-          "model": "swe-2-1-priority",
-          "sessions": 5,
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
-          "costUsd": 0,
-          "lastUsed": "2026-12-11"
         },
         {
           "provider": "nan",
@@ -11250,13 +11333,13 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "kimi-k31-pro-abliterated",
-          "sessions": 5,
-          "tokens": 45685318,
-          "cachedInput": 43933696,
-          "uncachedInput": 1658145,
-          "output": 93477,
+          "sessions": 6,
+          "tokens": 46293815,
+          "cachedInput": 44460160,
+          "uncachedInput": 1731063,
+          "output": 102592,
           "costUsd": 0,
-          "lastUsed": "2026-11-30"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
@@ -11279,7 +11362,7 @@
           "cachedInput": 35956608,
           "uncachedInput": 1064346,
           "output": 94305,
-          "costUsd": 0,
+          "costUsd": 26.67,
           "lastUsed": "2026-12-11"
         },
         {
@@ -11611,22 +11694,22 @@
         {
           "provider": "anthropic",
           "label": "Anthropic",
-          "sessions": 675,
-          "tokens": 17439189424,
-          "cachedInput": 16185606163,
-          "uncachedInput": 1158098205,
-          "output": 95485056,
-          "costUsd": 11242.15
+          "sessions": 715,
+          "tokens": 18019067634,
+          "cachedInput": 16758430676,
+          "uncachedInput": 1163874983,
+          "output": 96761975,
+          "costUsd": 11410.38
         },
         {
           "provider": "opencode-go",
           "label": "OpenCode Go",
-          "sessions": 758,
-          "tokens": 15037408775,
-          "cachedInput": 14743574800,
-          "uncachedInput": 250758404,
-          "output": 43075571,
-          "costUsd": 312.06
+          "sessions": 766,
+          "tokens": 15130516015,
+          "cachedInput": 14834932752,
+          "uncachedInput": 252215054,
+          "output": 43368209,
+          "costUsd": 313.39
         },
         {
           "provider": "xai",
@@ -11642,10 +11725,10 @@
           "provider": "devin",
           "label": "Devin",
           "sessions": 103,
-          "tokens": 4656085096,
-          "cachedInput": 4440938080,
-          "uncachedInput": 198224785,
-          "output": 16922231,
+          "tokens": 4756867717,
+          "cachedInput": 4535889344,
+          "uncachedInput": 203691597,
+          "output": 17286776,
           "costUsd": 0
         },
         {
@@ -11656,7 +11739,7 @@
           "cachedInput": 2021009024,
           "uncachedInput": 92522628,
           "output": 5118639,
-          "costUsd": 1008.96
+          "costUsd": 1035.63
         },
         {
           "provider": "deepseek",
@@ -11671,11 +11754,11 @@
         {
           "provider": "lyber",
           "label": "lyber.ai",
-          "sessions": 18,
-          "tokens": 490416504,
-          "cachedInput": 433005696,
-          "uncachedInput": 55899525,
-          "output": 1511283,
+          "sessions": 20,
+          "tokens": 493328298,
+          "cachedInput": 435766912,
+          "uncachedInput": 56020612,
+          "output": 1540774,
           "costUsd": 0
         },
         {
@@ -11736,25 +11819,25 @@
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "deepseek-v4.1-flash",
-          "sessions": 692,
-          "tokens": 13253373089,
-          "cachedInput": 13004714674,
-          "uncachedInput": 209678470,
-          "output": 38979945,
-          "costUsd": 187.71,
-          "lastUsed": "2026-12-11"
+          "sessions": 700,
+          "tokens": 13346480329,
+          "cachedInput": 13096072626,
+          "uncachedInput": 211135120,
+          "output": 39272583,
+          "costUsd": 189.04,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-opus-5-5",
-          "sessions": 106,
-          "tokens": 8663376465,
-          "cachedInput": 8148715864,
-          "uncachedInput": 480421288,
-          "output": 34239313,
-          "costUsd": 4661.09,
-          "lastUsed": "2026-12-11"
+          "sessions": 145,
+          "tokens": 9240777960,
+          "cachedInput": 8719232877,
+          "uncachedInput": 486043268,
+          "output": 35501815,
+          "costUsd": 4828.55,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -11844,13 +11927,13 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-sonnet-5-5",
-          "sessions": 378,
-          "tokens": 1268066093,
-          "cachedInput": 1189749638,
-          "uncachedInput": 71206258,
-          "output": 7110197,
-          "costUsd": 368.08,
-          "lastUsed": "2026-12-11"
+          "sessions": 379,
+          "tokens": 1270542808,
+          "cachedInput": 1192057138,
+          "uncachedInput": 71361056,
+          "output": 7124614,
+          "costUsd": 368.84,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -11964,13 +12047,13 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "deepseek-v4.1-flash-1017-abliterated",
-          "sessions": 15,
-          "tokens": 444731186,
-          "cachedInput": 389072000,
-          "uncachedInput": 54241380,
-          "output": 1417806,
+          "sessions": 16,
+          "tokens": 447034483,
+          "cachedInput": 391306752,
+          "uncachedInput": 54289549,
+          "output": 1438182,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
@@ -11995,6 +12078,18 @@
           "output": 931556,
           "costUsd": 285.53,
           "lastUsed": "2026-08-21"
+        },
+        {
+          "provider": "devin",
+          "label": "Devin",
+          "model": "swe-2-1-priority",
+          "sessions": 5,
+          "tokens": 346306941,
+          "cachedInput": 330192160,
+          "uncachedInput": 14949004,
+          "output": 1165777,
+          "costUsd": 0,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "opencode-go",
@@ -12031,18 +12126,6 @@
           "output": 1154814,
           "costUsd": 0,
           "lastUsed": "2026-11-26"
-        },
-        {
-          "provider": "devin",
-          "label": "Devin",
-          "model": "swe-2-1-priority",
-          "sessions": 5,
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
-          "costUsd": 0,
-          "lastUsed": "2026-12-11"
         },
         {
           "provider": "nan",
@@ -12276,13 +12359,13 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "kimi-k31-pro-abliterated",
-          "sessions": 5,
-          "tokens": 45685318,
-          "cachedInput": 43933696,
-          "uncachedInput": 1658145,
-          "output": 93477,
+          "sessions": 6,
+          "tokens": 46293815,
+          "cachedInput": 44460160,
+          "uncachedInput": 1731063,
+          "output": 102592,
           "costUsd": 0,
-          "lastUsed": "2026-11-30"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "openai",
@@ -12293,7 +12376,7 @@
           "cachedInput": 35956608,
           "uncachedInput": 1064346,
           "output": 94305,
-          "costUsd": 0,
+          "costUsd": 26.67,
           "lastUsed": "2026-12-11"
         },
         {
@@ -12733,22 +12816,22 @@
         {
           "provider": "anthropic",
           "label": "Anthropic",
-          "sessions": 675,
-          "tokens": 17439189424,
-          "cachedInput": 16185606163,
-          "uncachedInput": 1158098205,
-          "output": 95485056,
-          "costUsd": 11242.15
+          "sessions": 715,
+          "tokens": 18019067634,
+          "cachedInput": 16758430676,
+          "uncachedInput": 1163874983,
+          "output": 96761975,
+          "costUsd": 11410.38
         },
         {
           "provider": "opencode-go",
           "label": "OpenCode Go",
-          "sessions": 758,
-          "tokens": 15037408775,
-          "cachedInput": 14743574800,
-          "uncachedInput": 250758404,
-          "output": 43075571,
-          "costUsd": 312.06
+          "sessions": 766,
+          "tokens": 15130516015,
+          "cachedInput": 14834932752,
+          "uncachedInput": 252215054,
+          "output": 43368209,
+          "costUsd": 313.39
         },
         {
           "provider": "xai",
@@ -12764,10 +12847,10 @@
           "provider": "devin",
           "label": "Devin",
           "sessions": 103,
-          "tokens": 4656085096,
-          "cachedInput": 4440938080,
-          "uncachedInput": 198224785,
-          "output": 16922231,
+          "tokens": 4756867717,
+          "cachedInput": 4535889344,
+          "uncachedInput": 203691597,
+          "output": 17286776,
           "costUsd": 0
         },
         {
@@ -12778,7 +12861,7 @@
           "cachedInput": 2021009024,
           "uncachedInput": 92522628,
           "output": 5118639,
-          "costUsd": 1008.96
+          "costUsd": 1035.63
         },
         {
           "provider": "deepseek",
@@ -12793,11 +12876,11 @@
         {
           "provider": "lyber",
           "label": "lyber.ai",
-          "sessions": 18,
-          "tokens": 490416504,
-          "cachedInput": 433005696,
-          "uncachedInput": 55899525,
-          "output": 1511283,
+          "sessions": 20,
+          "tokens": 493328298,
+          "cachedInput": 435766912,
+          "uncachedInput": 56020612,
+          "output": 1540774,
           "costUsd": 0
         },
         {
@@ -12858,25 +12941,25 @@
           "provider": "opencode-go",
           "label": "OpenCode Go",
           "model": "deepseek-v4.1-flash",
-          "sessions": 692,
-          "tokens": 13253373089,
-          "cachedInput": 13004714674,
-          "uncachedInput": 209678470,
-          "output": 38979945,
-          "costUsd": 187.71,
-          "lastUsed": "2026-12-11"
+          "sessions": 700,
+          "tokens": 13346480329,
+          "cachedInput": 13096072626,
+          "uncachedInput": 211135120,
+          "output": 39272583,
+          "costUsd": 189.04,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-opus-5-5",
-          "sessions": 106,
-          "tokens": 8663376465,
-          "cachedInput": 8148715864,
-          "uncachedInput": 480421288,
-          "output": 34239313,
-          "costUsd": 4661.09,
-          "lastUsed": "2026-12-11"
+          "sessions": 145,
+          "tokens": 9240777960,
+          "cachedInput": 8719232877,
+          "uncachedInput": 486043268,
+          "output": 35501815,
+          "costUsd": 4828.55,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -12966,13 +13049,13 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "model": "claude-sonnet-5-5",
-          "sessions": 378,
-          "tokens": 1268066093,
-          "cachedInput": 1189749638,
-          "uncachedInput": 71206258,
-          "output": 7110197,
-          "costUsd": 368.08,
-          "lastUsed": "2026-12-11"
+          "sessions": 379,
+          "tokens": 1270542808,
+          "cachedInput": 1192057138,
+          "uncachedInput": 71361056,
+          "output": 7124614,
+          "costUsd": 368.84,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "nan",
@@ -13086,13 +13169,13 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "deepseek-v4.1-flash-1017-abliterated",
-          "sessions": 15,
-          "tokens": 444731186,
-          "cachedInput": 389072000,
-          "uncachedInput": 54241380,
-          "output": 1417806,
+          "sessions": 16,
+          "tokens": 447034483,
+          "cachedInput": 391306752,
+          "uncachedInput": 54289549,
+          "output": 1438182,
           "costUsd": 0,
-          "lastUsed": "2026-12-11"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "anthropic",
@@ -13117,6 +13200,18 @@
           "output": 931556,
           "costUsd": 285.53,
           "lastUsed": "2026-08-21"
+        },
+        {
+          "provider": "devin",
+          "label": "Devin",
+          "model": "swe-2-1-priority",
+          "sessions": 5,
+          "tokens": 346306941,
+          "cachedInput": 330192160,
+          "uncachedInput": 14949004,
+          "output": 1165777,
+          "costUsd": 0,
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "opencode-go",
@@ -13153,18 +13248,6 @@
           "output": 1154814,
           "costUsd": 0,
           "lastUsed": "2026-11-26"
-        },
-        {
-          "provider": "devin",
-          "label": "Devin",
-          "model": "swe-2-1-priority",
-          "sessions": 5,
-          "tokens": 245524320,
-          "cachedInput": 235240896,
-          "uncachedInput": 9482192,
-          "output": 801232,
-          "costUsd": 0,
-          "lastUsed": "2026-12-11"
         },
         {
           "provider": "nan",
@@ -13398,13 +13481,13 @@
           "provider": "lyber",
           "label": "lyber.ai",
           "model": "kimi-k31-pro-abliterated",
-          "sessions": 5,
-          "tokens": 45685318,
-          "cachedInput": 43933696,
-          "uncachedInput": 1658145,
-          "output": 93477,
+          "sessions": 6,
+          "tokens": 46293815,
+          "cachedInput": 44460160,
+          "uncachedInput": 1731063,
+          "output": 102592,
           "costUsd": 0,
-          "lastUsed": "2026-11-30"
+          "lastUsed": "2026-12-12"
         },
         {
           "provider": "openai",
@@ -13415,7 +13498,7 @@
           "cachedInput": 35956608,
           "uncachedInput": 1064346,
           "output": 94305,
-          "costUsd": 0,
+          "costUsd": 26.67,
           "lastUsed": "2026-12-11"
         },
         {
@@ -13850,7 +13933,6 @@
     "deepseek-v4-pro-high",
     "deepseek-v4.1-flash-1017-abliterated",
     "glm-5.3-flash",
-    "gpt-6.3-astra",
     "grok-4.6-build",
     "grok-4.7-build",
     "hy4-flash-free",
