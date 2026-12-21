@@ -1,5 +1,5 @@
 import type { TokenmaxxingUi } from "@/i18n/tokenmaxxing";
-import { compact, percent, share, usd } from "@/lib/tokenmaxxing/format";
+import { compact, endStop, percent, share, usd } from "@/lib/tokenmaxxing/format";
 import type { Slice } from "@/lib/tokenmaxxing/series";
 import { ShareBar } from "./ShareBar";
 import { Swatch } from "./Swatch";
@@ -19,7 +19,7 @@ export function ProviderBars({ slices, periodLabel, copy }: ProviderBarsProps) {
         {copy.usageByProvider}
       </h2>
       <p className="meta mt-1">
-        {periodLabel}. {copy.total}: {compact(total)}
+        {endStop(periodLabel)} {copy.total}: {compact(total)}
       </p>
       <p className="prose muted mt-3">{copy.usageByProviderHelp}</p>
       {slices.length === 0 ? (

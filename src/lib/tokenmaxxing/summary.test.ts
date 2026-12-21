@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Dashboard from "@/components/tokenmaxxing/Dashboard";
 import { LANGS } from "@/content/types";
+import { endStop } from "./format";
 import { aiUsageSentence, validTimestamp } from "./summary";
 import type { DashboardData } from "./types";
 
@@ -32,6 +33,11 @@ describe("degenerate usage snapshots", () => {
       expect(aiUsageSentence({ firstUsageDate, totals }, "en")).toBe("I have processed 1,200 AI tokens across 3 sessions.");
     }
     expect(aiUsageSentence({ firstUsageDate: "2026-01-02", totals }, "en")).toEndWith("since January 2, 2026.");
+  });
+
+  test("never doubles the period after an abbreviated month", () => {
+    expect(endStop("20 dic.")).toBe("20 dic.");
+    expect(endStop("Dec 20")).toBe("Dec 20.");
   });
 
   test("accepts only timestamps that parse", () => {

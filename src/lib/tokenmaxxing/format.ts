@@ -34,6 +34,9 @@ export const share = (value: number, total: number): number => (total > 0 ? (val
 
 export const percent = (value: number, total: number): string => `${share(value, total).toFixed(1)}%`;
 
+/** Closes a sentence without doubling the period of an abbreviation such as "20 dic.". */
+export const endStop = (text: string): string => (text.endsWith(".") ? text : `${text}.`);
+
 /** `YYYY-MM-DD` of a timestamp, or a dash when it cannot be read. */
 export function isoDay(timestamp: string): string {
   const date = new Date(timestamp);

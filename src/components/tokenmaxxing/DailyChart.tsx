@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Lang } from "@/content/types";
 import type { TokenmaxxingUi } from "@/i18n/tokenmaxxing";
-import { axisLabel, dayLabel, metricValue, percent } from "@/lib/tokenmaxxing/format";
+import { axisLabel, dayLabel, endStop, metricValue, percent } from "@/lib/tokenmaxxing/format";
 import { PLOT_HEIGHT, PLOT_WIDTH, areaPath, stackSeries } from "@/lib/tokenmaxxing/geometry";
 import type { Series } from "@/lib/tokenmaxxing/series";
 import type { ChartMode, Metric } from "@/lib/tokenmaxxing/types";
@@ -98,7 +98,7 @@ function Plot({ series, dates, metric, lang, copy }: PlotProps) {
         />
       )}
       <p className="mt-2 font-semibold">
-        {dayLabel(dates[index], lang)}. {copy.total}: {metricValue(totals[index], metric)}
+        {endStop(dayLabel(dates[index], lang))} {copy.total}: {metricValue(totals[index], metric)}
       </p>
       <ul className="meta">
         {series.map((entry) => (
