@@ -1,24 +1,34 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/config/data";
-import { SITE_URL } from "@/lib/site";
+import { FAQS_UPDATED_AT } from "@/content/faqs";
+import { PROFILE } from "@/content/profile";
+import { PROJECTS } from "@/content/projects";
+import { SERVICES_UPDATED_AT } from "@/content/services";
+import { LANGS, type Lang } from "@/content/types";
+import tokenmaxxing from "@/data/tokenmaxxing.json";
+import { STATIC_ROUTE_KEYS, path, type StaticRouteKey } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/site";
+
+const latest = (...dates: string[]) => dates.reduce((newest, date) => (date > newest ? date : newest));
+
+const PAGE_UPDATED_AT: Record<StaticRouteKey, string> = {
+  home: latest(PROFILE.updatedAt, SERVICES_UPDATED_AT, FAQS_UPDATED_AT),
+  projects: latest(...PROJECTS.map((project) => project.updatedAt)),
+  about: PROFILE.updatedAt,
+  contact: PROFILE.updatedAt,
+  tokenmaxxing: tokenmaxxing.generatedAt,
+};
+
+/** One entry per language, each pointing at both twins. */
+function localized(urlFor: (lang: Lang) => string, lastModified: string): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(LANGS.map((lang) => [lang, urlFor(lang)]));
+  return LANGS.map((lang) => ({ url: urlFor(lang), lastModified, alternates: { languages } }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/proyectos`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/sobre-mi`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tokenmaxxing`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
-    { url: `${SITE_URL}/contacto`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+  return [
+    ...STATIC_ROUTE_KEYS.flatMap((key) => localized((lang) => absoluteUrl(path(lang, key)), PAGE_UPDATED_AT[key])),
+    ...PROJECTS.flatMap((project) =>
+      localized((lang) => absoluteUrl(path(lang, "project", project.slug)), project.updatedAt),
+    ),
   ];
-
-  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${SITE_URL}/proyectos/${project.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: project.featured ? 0.8 : 0.6,
-  }));
-
-  return [...staticRoutes, ...projectRoutes];
 }

@@ -79,7 +79,7 @@ export default function JsonLd() {
       name: "roviedo.dev — desarrollo web, SaaS y software a medida",
       url: SITE_URL,
       email: CONTACT_EMAIL,
-      image: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/icons/icon-512.png`,
       areaServed: "Worldwide",
       availableLanguage: ["Spanish", "English"],
       founder: { "@id": `${SITE_URL}/#person` },
