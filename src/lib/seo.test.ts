@@ -48,6 +48,11 @@ describe("JSON-LD", () => {
     expect(projectGraph("es", "ventas-en-usa")["@graph"][0]["@type"]).toBe("CreativeWork");
   });
 
+  test("keeps screenshots with a client brand out of structured data", () => {
+    for (const lang of LANGS) expect(JSON.stringify(projectGraph(lang, "alquadre"))).not.toContain("invictus");
+    expect(JSON.stringify(projectGraph("es", "fiapact"))).toContain("/projects/fiapact/");
+  });
+
   test("escapes markup", () => {
     expect(serializeJsonLd({ a: "</script>" })).not.toContain("<");
   });

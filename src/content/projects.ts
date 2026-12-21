@@ -39,6 +39,8 @@ export interface Project {
   results: Localized<string[]>;
   stack: string[];
   shots: Shot[];
+  /** Keeps the shots out of metadata, OG images and structured data. */
+  shotsShowClientBrand?: boolean;
   liveUrl?: string;
   repoUrl?: string;
   updatedAt: string;
@@ -390,6 +392,7 @@ export const PROJECTS: readonly Project[] = [
       ],
     },
     stack: ["Next.js", "PostgreSQL", "Prisma", "TypeScript", "Tailwind CSS"],
+    shotsShowClientBrand: true,
     // Shots 01 and 02 are intentionally unused: never reference them.
     shots: [
       {

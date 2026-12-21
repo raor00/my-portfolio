@@ -150,7 +150,7 @@ export function projectGraph(lang: Lang, slug: string, claims: readonly Claim[] 
       keywords: project.stack.join(", "),
       ...(project.isApp ? { applicationCategory: "WebApplication" } : {}),
       ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
-      ...(project.shots.length ? { image: project.shots.map((shot) => `${SITE_URL}${shot.src}`) } : {}),
+      ...(project.shots.length && !project.shotsShowClientBrand ? { image: project.shots.map((shot) => `${SITE_URL}${shot.src}`) } : {}),
     },
     breadcrumbs(lang, url, project),
   );
