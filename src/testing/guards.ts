@@ -1,3 +1,5 @@
+import { CLAIMS, type Claim } from "@/content/claims";
+
 /** Shared checks for the test suite: what must never reach a published output. */
 
 const VOSEO_FORMS = [
@@ -11,9 +13,10 @@ const VOSEO = new RegExp(`(?<!\\p{L})(?:${VOSEO_FORMS.join("|")})(?!\\p{L})`, "i
 
 export const findVoseo = (text: string): string | null => text.match(VOSEO)?.[0] ?? null;
 
-const UNCONFIRMED_FIGURE = /800[,.]000|(?<!\d)800\s?k(?![a-z])|(?<!\d)3[,.]000(?!\d)|(?<!\d)3\s?k(?![a-z])/i;
-
-export const findUnconfirmedFigure = (text: string): string | null => text.match(UNCONFIRMED_FIGURE)?.[0] ?? null;
+export function findUnconfirmedFigure(text: string, claims: readonly Claim[] = CLAIMS): string | null {
+  const banned = claims.filter((claim) => !claim.confirmed).map((claim) => claim.figure);
+  return banned.length ? (text.match(new RegExp(banned.join("|"), "i"))?.[0] ?? null) : null;
+}
 
 /** Repositories that answer 404 to the public. */
 const DEAD_REPOSITORIES = /github\.com\/(?:raor00\/(?:Tropico|v0-ip-hone-store-erp|alcuadre|Heavenly)|churupitos\/frontend-churupitos)(?![\w-])/i;

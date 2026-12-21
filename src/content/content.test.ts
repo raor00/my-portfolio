@@ -96,7 +96,7 @@ describe("content", () => {
   test("publishes a claim only once confirmed", () => {
     for (const claim of CLAIMS) {
       for (const owner of claim.owners) {
-        expect(confirmedClaimTexts(owner, "es")).toEqual([]);
+        expect(confirmedClaimTexts(owner, "es", [{ ...claim, confirmed: false }])).toEqual([]);
         expect(confirmedClaimTexts(owner, "es", [{ ...claim, confirmed: true }])).toEqual([claim.text.es]);
       }
     }

@@ -5,6 +5,8 @@ export interface Claim {
   id: string;
   text: Localized;
   confirmed: boolean;
+  /** Regex source matching the figure in any spelling; banned from all output while unconfirmed. */
+  figure: string;
   source: string;
   /** Entities whose copy gains the sentence once the claim is confirmed. */
   owners: readonly ClaimOwner[];
@@ -22,6 +24,7 @@ export const CLAIMS: readonly Claim[] = [
     confirmed: false,
     source: "Previous site copy (project, experience and achievement entries); owner figure, unverified.",
     owners: ["project:alquadre", "experience:freelance"],
+    figure: String.raw`800[,.]000|(?<!\d)800\s?k(?![a-z])`,
   },
   {
     id: "ads-budget",
@@ -32,6 +35,7 @@ export const CLAIMS: readonly Claim[] = [
     confirmed: false,
     source: "Previous site copy (service and experience entries); owner figure, unverified.",
     owners: ["service:ads", "experience:meta-ads"],
+    figure: String.raw`(?<!\d)3[,.]000(?!\d)|(?<!\d)3\s?k(?![a-z])`,
   },
 ];
 
