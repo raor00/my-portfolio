@@ -17,6 +17,16 @@
   --amber-ink: #8a4f00;
   --danger: #b3261e;
 
+  /* Chart series by provider slot (src/lib/tokenmaxxing/colors.ts). Every pair passes the colour-blind check. */
+  --chart-1: #c26a00;
+  --chart-2: #0a95b8;
+  --chart-3: #870df2;
+  --chart-4: #f547ea;
+  --chart-5: #28671e;
+  --chart-6: #9b086a;
+  --chart-7: #1852aa;
+  --chart-other: #6b7672;
+
   --step--1: 0.9375rem;
   --step-0: 1.0625rem;
   --step-1: 1.375rem;

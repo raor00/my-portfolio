@@ -146,7 +146,8 @@ export function parsePage(html: string): Page {
     if (tag === "meta") {
       if (attrs.name === "description") page.description = attrs.content ?? "";
       if (attrs.property === "og:image") page.ogImage = attrs.content ?? "";
-      if (attrs.content) stable.push(` ${attrs.content} `);
+      // URLs carry build hashes that can spell a banned figure by chance.
+      if (attrs.content && !/^https?:/.test(attrs.content)) stable.push(` ${attrs.content} `);
     }
     if (!live) {
       for (const key of ["alt", "aria-label", "placeholder", "title"]) if (attrs[key]) stable.push(` ${attrs[key]} `);

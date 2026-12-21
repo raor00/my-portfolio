@@ -84,7 +84,7 @@ export function chartSeries(
     values: [],
     total: 0,
   }));
-  // Stacking follows the slot order the palette was validated in, not the ranking.
+  // A provider keeps its place in the stack whatever its rank in the period.
   if (mode === "provider") series.sort((a, b) => providerRank(a.key) - providerRank(b.key));
 
   const rest: Series = { key: OTHER_KEY, label: otherLabel, color: OTHER_COLOR, values: [], total: 0 };

@@ -1,7 +1,7 @@
 /**
  * One fixed colour per provider, shared by every chart. The CSS variables live in globals.css;
- * their slot order passes the colour-blind adjacency and 3:1 contrast checks, so series are
- * stacked in this order. Seven slots at most: any other provider is grouped as "Other".
+ * every pair passes the colour-blind separation and 3:1 contrast checks, so any subset can share
+ * a chart. Seven slots at most: any other provider is grouped as "Other".
  */
 export const PROVIDER_ORDER = ["anthropic", "nan", "xai", "openai", "opencode-go", "devin", "deepseek"] as const;
 
