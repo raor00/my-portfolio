@@ -35,7 +35,10 @@ export function renderLlmsTxt(claims: readonly Claim[] = CLAIMS): string {
     "## Proyectos",
     projects.join("\n"),
     "## Reconocimientos",
-    RECOGNITIONS.map((item) => `- ${item.title.es}: ${item.detail.es}`).join("\n"),
+    RECOGNITIONS.map((item) => {
+      const title = item.project ? projectLink("es", item.project, item.title.es) : item.title.es;
+      return `- ${title}: ${item.detail.es}`;
+    }).join("\n"),
     "## Contacto",
     [
       `- Correo: ${PROFILE.email}`,

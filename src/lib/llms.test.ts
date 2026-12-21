@@ -45,7 +45,7 @@ describe("llms-full.txt", () => {
 });
 
 describe("llms output", () => {
-  test("has no unconfirmed figure or claim, dead repository, voseo or token count", () => {
+  test("has no unconfirmed figure or claim, dead repository, or voseo", () => {
     for (const output of [short, full]) {
       expect(findUnconfirmedFigure(output)).toBeNull();
       expect(findDeadRepository(output)).toBeNull();
