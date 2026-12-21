@@ -444,7 +444,7 @@
   .breadcrumb li + li::before {
     content: "/";
     margin-inline: 0.5rem;
-    color: var(--line-strong);
+    color: var(--ink-2);
   }
 
   .faq summary {
