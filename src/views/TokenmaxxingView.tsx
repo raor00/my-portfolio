@@ -37,19 +37,19 @@ function Quota({ quota, copy }: { quota: QuotaProvider; copy: TokenmaxxingUi }) 
       </h3>
       <p className="meta mt-1">{quota.plan ? `${quota.plan}, ${status}` : status}</p>
       {quota.error && <p className="meta">{errorLabel(quota.error, copy)}</p>}
-      {quota.windows.map((window) => {
-        const left = Math.max(0, Math.min(100, 100 - window.usedPercent));
+      {quota.windows.map((quotaWindow) => {
+        const left = Math.max(0, Math.min(100, 100 - quotaWindow.usedPercent));
         return (
-          <div key={window.label} className="mt-3">
+          <div key={quotaWindow.label} className="mt-3">
             <p>
-              {window.label}: <strong>{`${left.toFixed(0)}${copy.left}`}</strong>
+              {quotaWindow.label}: <strong>{`${left.toFixed(0)}${copy.left}`}</strong>
             </p>
             <span className="share-bar" aria-hidden="true">
               <span style={{ width: `${left}%`, background: providerColor(quota.id) }} />
             </span>
-            {window.resetsAt && (
+            {quotaWindow.resetsAt && (
               <p className="meta">
-                {copy.resets} {isoDay(window.resetsAt)}
+                {copy.resets} {isoDay(quotaWindow.resetsAt)}
               </p>
             )}
           </div>

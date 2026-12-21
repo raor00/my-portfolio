@@ -78,7 +78,7 @@ function Agent({ title, help, color, usage, cost, rowsTitle, rows, copy }: Agent
 }
 
 interface AgentFocusProps {
-  window: BreakdownWindow;
+  breakdown: BreakdownWindow;
   allTime: BreakdownWindow;
   era: ReturnType<typeof devinEra>;
   periodLabel: string;
@@ -86,8 +86,8 @@ interface AgentFocusProps {
   copy: TokenmaxxingUi;
 }
 
-export function AgentFocus({ window, allTime, era, periodLabel, lang, copy }: AgentFocusProps) {
-  const flash = deepseekFlashModels(window);
+export function AgentFocus({ breakdown, allTime, era, periodLabel, lang, copy }: AgentFocusProps) {
+  const flash = deepseekFlashModels(breakdown);
   const flashUsage = sumUsage(flash);
   const flashAllTime = sumUsage(deepseekFlashModels(allTime));
 
@@ -130,10 +130,10 @@ export function AgentFocus({ window, allTime, era, periodLabel, lang, copy }: Ag
           title={copy.devinCardTitle}
           help={copy.devinCardHelp}
           color={providerColor("devin")}
-          usage={devinUsage(window)}
+          usage={devinUsage(breakdown)}
           cost={copy.costUnavailable}
           rowsTitle={copy.modelFamilies}
-          rows={devinFamilies(window)
+          rows={devinFamilies(breakdown)
             .slice(0, 4)
             .map((family) => ({ label: family.label, detail: `${copy.output}: ${compact(family.output)}`, tokens: family.tokens }))}
           copy={copy}

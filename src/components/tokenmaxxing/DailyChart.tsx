@@ -156,7 +156,7 @@ export function DailyChart({ series, dates, mode, metric, onMode, onMetric, isol
         />
       </div>
       <div className="mt-6">
-        <Plot series={visible} dates={dates} metric={metric} lang={lang} copy={copy} />
+        <Plot key={`:`} series={visible} dates={dates} metric={metric} lang={lang} copy={copy} />
       </div>
       <p className="meta mt-6">{copy.legendHint}</p>
       <div className="mt-2 flex flex-wrap gap-2">

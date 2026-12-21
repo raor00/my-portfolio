@@ -19,7 +19,7 @@ interface Row extends UsageTotals {
 }
 
 interface BreakdownTableProps {
-  window: BreakdownWindow;
+  breakdown: BreakdownWindow;
   days: readonly DayRow[];
   /** Periods summed from day rows have no session counts. */
   hasSessions: boolean;
@@ -28,14 +28,14 @@ interface BreakdownTableProps {
   copy: TokenmaxxingUi;
 }
 
-export function BreakdownTable({ window, days, hasSessions, periodLabel, lang, copy }: BreakdownTableProps) {
+export function BreakdownTable({ breakdown, days, hasSessions, periodLabel, lang, copy }: BreakdownTableProps) {
   const [tab, setTab] = useState<Tab>("provider");
-  const total = window.providers.reduce((sum, row) => sum + row.cachedInput + row.uncachedInput + row.output, 0);
+  const total = breakdown.providers.reduce((sum, row) => sum + row.cachedInput + row.uncachedInput + row.output, 0);
   const sessions = (value: number) => (hasSessions ? value : null);
 
   const rows: Row[] =
     tab === "provider"
-      ? window.providers.map((row) => ({
+      ? breakdown.providers.map((row) => ({
           ...row,
           key: row.provider,
           name: row.label,
@@ -44,7 +44,7 @@ export function BreakdownTable({ window, days, hasSessions, periodLabel, lang, c
           sessions: sessions(row.sessions),
         }))
       : tab === "model"
-        ? window.models.map((row) => ({
+        ? breakdown.models.map((row) => ({
             ...row,
             key: `${row.provider}/${row.model}`,
             name: row.model,

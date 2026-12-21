@@ -54,7 +54,7 @@ export default function Dashboard({ lang, data }: { lang: Lang; data: DashboardD
     () => periodDates({ period, customFrom, customTo, firstUsageDate: data.firstUsageDate, days: data.days }),
     [period, customFrom, customTo, data],
   );
-  const window = useMemo(() => periodBreakdown(data, period, dates), [data, period, dates]);
+  const breakdown = useMemo(() => periodBreakdown(data, period, dates), [data, period, dates]);
   const series = useMemo(() => chartSeries(data, dates, mode, metric, copy.other), [data, dates, mode, metric, copy]);
   const era = useMemo(() => devinEra(data), [data]);
   const periodLabel = periodName(period, dates, lang, copy);
@@ -113,11 +113,11 @@ export default function Dashboard({ lang, data }: { lang: Lang; data: DashboardD
         <p className="meta mt-4" role="status">
           {periodLabel}
         </p>
-        <PeriodFigures usage={sumUsage(window.providers)} copy={copy} />
+        <PeriodFigures usage={sumUsage(breakdown.providers)} copy={copy} />
       </section>
 
-      <AgentFocus window={window} allTime={data.breakdowns.all} era={era} periodLabel={periodLabel} lang={lang} copy={copy} />
-      <ProviderBars slices={providerSlices(window, copy.other)} periodLabel={periodLabel} copy={copy} />
+      <AgentFocus breakdown={breakdown} allTime={data.breakdowns.all} era={era} periodLabel={periodLabel} lang={lang} copy={copy} />
+      <ProviderBars slices={providerSlices(breakdown, copy.other)} periodLabel={periodLabel} copy={copy} />
       <DailyChart
         series={series}
         dates={dates}
@@ -134,7 +134,7 @@ export default function Dashboard({ lang, data }: { lang: Lang; data: DashboardD
         copy={copy}
       />
       <BreakdownTable
-        window={window}
+        breakdown={breakdown}
         days={dayRows(data.days, dates)}
         hasSessions={isFixedWindow(period)}
         periodLabel={periodLabel}
