@@ -135,7 +135,7 @@ export function ProjectView({ lang, slug }: { lang: Lang; slug: string }) {
               <Block id="links" title={ui.caseStudy.links}>
                 <div className="flex flex-wrap gap-x-8">
                   {project.liveUrl && (
-                    <TextLink href={project.liveUrl} {...eventAttrs("project_live_click", "case", slug)}>
+                    <TextLink href={project.liveUrl} {...eventAttrs(project.status === "live-demo" ? "project_demo_open" : "project_live_click", "case", slug)}>
                       {ui.actions.liveSite}
                     </TextLink>
                   )}
