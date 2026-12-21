@@ -16,27 +16,17 @@ import type { Lang } from "@/content/types";
 import tokenmaxxing from "@/data/tokenmaxxing.json";
 import { getUi } from "@/i18n/ui";
 import { eventAttrs } from "@/lib/analytics";
-import { LOCALES, formatTokens, scopeSentence } from "@/lib/format";
+import { scopeSentence } from "@/lib/format";
 import { homeGraph } from "@/lib/jsonld";
 import { contactHref, path } from "@/lib/routes";
 import { SERVICE_IDS, whatsappUrl } from "@/lib/site";
+import { aiUsageSentence } from "@/lib/tokenmaxxing/summary";
 
 /** Content slugs are checked by the test suite, so a miss is a programming error. */
 function requireProject(slug: string): Project {
   const project = getProject(slug);
   if (!project) throw new Error(`Unknown project: ${slug}`);
   return project;
-}
-
-function aiUsageSentence(lang: Lang): string {
-  const number = new Intl.NumberFormat(LOCALES[lang]);
-  const since = new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${tokenmaxxing.firstUsageDate}T00:00:00Z`),
-  );
-  return getUi(lang)
-    .home.aiUsageSentence.replace("{tokens}", formatTokens(tokenmaxxing.totals.processedTokens, lang))
-    .replace("{sessions}", number.format(tokenmaxxing.totals.sessions))
-    .replace("{date}", since);
 }
 
 function Hero({ lang }: { lang: Lang }) {
@@ -217,13 +207,15 @@ function Process({ lang }: { lang: Lang }) {
 
 function AiUsage({ lang }: { lang: Lang }) {
   const ui = getUi(lang);
+  const sentence = aiUsageSentence(tokenmaxxing, lang);
+  if (!sentence) return null;
   return (
     <Section track="ai" labelledBy="ai-title" tone="mist" compact>
       <h2 id="ai-title" className="display-3">
         {ui.home.aiUsageTitle}
       </h2>
       <p className="prose display-1 mt-6" data-live>
-        {aiUsageSentence(lang)}
+        {sentence}
       </p>
       <TextLink className="mt-3" href={path(lang, "tokenmaxxing")}>
         {ui.home.aiUsageLink}
