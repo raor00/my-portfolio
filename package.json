@@ -7,16 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "check:content": "bun test src",
+    "check:html": "bun src/testing/check-html.ts",
+    "check": "bun test src && tsc --noEmit && next lint",
     "tokenmaxxing": "bun scripts/tokenmaxxing/index.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
-    "framer-motion": "^12.34.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "recharts": "^3.11.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
