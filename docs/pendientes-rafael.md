@@ -7,7 +7,7 @@ Las páginas actuales todavía leen `src/config/data.ts`, así que lo de abajo a
 
 - [ ] **Alquadre: USD 800,000 procesados al mes.**
   - Dónde aparecería: caso de Alquadre, experiencia freelance, `llms.txt`, `llms-full.txt` y JSON-LD.
-  - Al confirmar: en `src/content/claims.ts`, pon `confirmed: true` en `alquadre-volume`. Corre `pnpm check:content`: las pruebas que prohíben la cifra van a fallar y hay que ajustarlas junto con el cambio.
+  - Al confirmar: en `src/content/claims.ts`, pon `confirmed: true` en `alquadre-volume`. La frase se publica sola y las pruebas dejan de prohibir la cifra. Corre `pnpm check:content`.
 - [ ] **Meta Ads: presupuestos de hasta USD 3,000 al mes por cliente.**
   - Dónde aparecería: servicio de Meta Ads, experiencia de Meta Ads, `llms.txt`, `llms-full.txt` y JSON-LD.
   - Al confirmar: igual que arriba, con `ads-budget`.
@@ -40,7 +40,8 @@ Las páginas actuales todavía leen `src/config/data.ts`, así que lo de abajo a
   - El sitio no las enlaza, pero los archivos siguen en `public/`.
   - Recomendación: borrarlas.
 - [ ] **¿Puede el caso de Alquadre mostrar la marca del cliente?** Las capturas `03.webp` y `04.webp`, que sí se usan, muestran su nombre.
-  - Al confirmar que sí: no cambia nada. Si no: hay que tachar la marca y renombrar la carpeta, o dejar el caso sin capturas.
+  - El JSON-LD ya las omite, y no deben usarse en imágenes para redes.
+  - Al confirmar que sí: se quita `shotsShowClientBrand` en `src/content/projects.ts` si quieres que aparezcan en el JSON-LD. Si no: hay que tachar la marca y renombrar la carpeta, o dejar el caso sin capturas.
 
 ## Material que falta
 
