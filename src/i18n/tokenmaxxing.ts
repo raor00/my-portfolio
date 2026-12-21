@@ -1,12 +1,11 @@
 import type { Lang } from "@/content/types";
 
 const es = {
-  eyebrow: "Uso de IA",
   title: "Tokenmaxxing",
   subtitle: "Cuántos tokens de IA consumo por día y en qué se van. Números estimados a partir de precios públicos.",
   updatedAt: "Actualizado el",
   firstUsage: "Primer registro",
-  undatedHelp: "Uso de Claude Code cuyos días ya fueron depurados (20 abr al 21 jun de 2026). Solo suma al histórico; no se inventan días.",
+  undatedHelp: "Uso de Claude Code cuyos días ya fueron depurados (20 abr al 21 jun de 2026). No entra en las cifras de arriba y no se inventan días.",
   period: "Período",
   periodToday: "Hoy",
   periodYesterday: "Ayer",
@@ -56,7 +55,6 @@ const es = {
   ofTotal: "del total",
   usageByProvider: "Uso por proveedor",
   usageByProviderHelp: "Cómo se reparten los tokens del período elegido.",
-  donutHint: "Pasa el cursor por un segmento para ver el detalle.",
   other: "Otros",
   dailyUsage: "Uso diario",
   tokensPerDay: "Tokens por día",
@@ -101,17 +99,21 @@ const es = {
   unpriced: "Modelos sin precio público",
   unpricedHelp: "No se inventan tarifas: suman tokens pero no costo.",
   footnote: "Generado localmente desde mis transcripts. El archivo no contiene credenciales, cuentas ni sesiones.",
+  undatedLead: "Aparte:",
+  periodUsage: "Uso por período",
+  groupBy: "Agrupar por",
+  measure: "Medida",
+  daySlider: "Día del gráfico",
 };
 
 export type TokenmaxxingUi = typeof es;
 
 const en: TokenmaxxingUi = {
-  eyebrow: "AI usage",
   title: "Tokenmaxxing",
   subtitle: "How many AI tokens I burn per day and where they go. Estimates from public prices.",
   updatedAt: "Updated on",
   firstUsage: "First record",
-  undatedHelp: "Claude Code usage whose daily logs were purged (Apr 20 to Jun 21, 2026). It only adds to the all-time total; no days are invented.",
+  undatedHelp: "Claude Code usage whose daily logs were purged (Apr 20 to Jun 21, 2026). It is not included in the figures above and no days are invented.",
   period: "Period",
   periodToday: "Today",
   periodYesterday: "Yesterday",
@@ -161,7 +163,6 @@ const en: TokenmaxxingUi = {
   ofTotal: "of total",
   usageByProvider: "Usage by provider",
   usageByProviderHelp: "How the selected period's tokens split across providers.",
-  donutHint: "Hover a segment to see its detail.",
   other: "Other",
   dailyUsage: "Daily usage",
   tokensPerDay: "Tokens per day",
@@ -170,7 +171,7 @@ const en: TokenmaxxingUi = {
   byModel: "Model",
   metricTokens: "Tokens",
   metricCost: "USD",
-  legendHint: "Tap a legend row to isolate that series.",
+  legendHint: "Tap a legend item to isolate that series.",
   total: "Total",
   breakdown: "Breakdown",
   tabProvider: "Provider",
@@ -206,6 +207,11 @@ const en: TokenmaxxingUi = {
   unpriced: "Models without a public price",
   unpricedHelp: "No rates are invented: they add tokens but no cost.",
   footnote: "Generated locally from my own transcripts. The file carries no credentials, accounts or sessions.",
+  undatedLead: "Separately:",
+  periodUsage: "Usage by period",
+  groupBy: "Group by",
+  measure: "Measure",
+  daySlider: "Chart day",
 };
 
 export const TOKENMAXXING_UI: Record<Lang, TokenmaxxingUi> = { es, en };
