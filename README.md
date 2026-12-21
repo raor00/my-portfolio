@@ -26,7 +26,7 @@ La página 404 es una sola (`src/app/global-not-found.tsx`) y muestra los dos id
 - `src/content/` es la única fuente de datos: perfil, servicios, proyectos, experiencia, reconocimientos, preguntas, proceso y stack. Cada texto visible lleva `es` y `en`.
 - `src/i18n/ui.ts` tiene solo textos de interfaz (botones, etiquetas, errores).
 - Las páginas, los metadatos, el JSON-LD, `llms.txt`, `llms-full.txt` y el sitemap salen de esos archivos. Para cambiar un dato se edita ahí y nada más.
-- Al editar un proyecto, un servicio o el perfil, actualiza su `updatedAt`: el sitemap lo usa como fecha de modificación.
+- Al editar un proyecto, un servicio, las preguntas o el perfil, sube a mano su `updatedAt` o `*_UPDATED_AT` en `src/content/`: el sitemap los usa como fecha de modificación (`lastModified`).
 - Los elementos de `scope` se escriben en minúscula (salvo siglas y nombres propios); el sitio los une en una frase o les pone mayúscula en las listas.
 - Las cifras sin confirmar viven en `src/content/claims.ts` y no se publican hasta poner `confirmed: true`. Los pendientes están en `docs/pendientes-rafael.md`.
 
