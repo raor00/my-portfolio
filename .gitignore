@@ -10,3 +10,8 @@ src/.DS_Store
 tsconfig.tsbuildinfo
 .vercel
 .env*
+
+# Local agent tooling
+.atl/
+.codegraph/
+.pnpm-store/
