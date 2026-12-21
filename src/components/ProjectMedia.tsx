@@ -16,7 +16,15 @@ const SIZES = {
 } as const;
 
 /** The first screenshot of a case, or its module list when there is nothing real to show. */
-export function ProjectMedia({ project, lang, placement }: { project: Project; lang: Lang; placement: string }) {
+interface ProjectMediaProps {
+  project: Project;
+  lang: Lang;
+  placement: string;
+  /** For the one image in view on load; every other one stays lazy. */
+  priority?: boolean;
+}
+
+export function ProjectMedia({ project, lang, placement, priority = false }: ProjectMediaProps) {
   const shot = project.shots[0];
 
   if (shot) {
@@ -27,7 +35,15 @@ export function ProjectMedia({ project, lang, placement }: { project: Project; l
         href={path(lang, "project", project.slug)}
         {...eventAttrs("project_card_open", placement, project.slug)}
       >
-        <Image src={shot.src} alt={shot.alt[lang]} width={shot.width} height={shot.height} sizes={SIZES[shape]} />
+        <Image
+          src={shot.src}
+          alt={shot.alt[lang]}
+          width={shot.width}
+          height={shot.height}
+          sizes={SIZES[shape]}
+          priority={priority}
+          fetchPriority={priority ? "high" : undefined}
+        />
       </Link>
     );
     // Only portrait shots need a backdrop; landscape ones fill their column by themselves.

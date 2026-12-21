@@ -16,6 +16,7 @@ export function ProjectsView({ lang }: { lang: Lang }) {
   const ui = getUi(lang);
   const featured = PROJECTS.filter((project) => project.featured);
   const rest = PROJECTS.filter((project) => !project.featured);
+  const firstWithShot = featured.find((project) => project.shots.length);
 
   return (
     <PageShell lang={lang} current={{ key: "projects" }}>
@@ -38,6 +39,7 @@ export function ProjectsView({ lang }: { lang: Lang }) {
               // Alternate only among rows that have media, so text rows do not break the rhythm.
               mediaFirst={featured.filter((item) => item.shots.length || item.scope).indexOf(project) % 2 === 0}
               placement="projects_featured"
+              priority={project === firstWithShot}
             />
           ))}
         </div>

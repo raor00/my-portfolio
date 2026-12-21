@@ -25,11 +25,19 @@ function Gallery({ project, lang }: { project: Project; lang: Lang }) {
   return (
     // Focusable so keyboard users can scroll it.
     <div className="gallery" role="group" aria-label={getUi(lang).caseStudy.gallery} tabIndex={0}>
-      {project.shots.map((shot) => {
+      {project.shots.map((shot, index) => {
         const shape = shotShape(shot);
         return (
           <figure key={shot.src} className={`gallery-${shape}`}>
-            <Image src={shot.src} alt={shot.alt[lang]} width={shot.width} height={shot.height} sizes={SIZES[shape]} />
+            <Image
+              src={shot.src}
+              alt={shot.alt[lang]}
+              width={shot.width}
+              height={shot.height}
+              sizes={SIZES[shape]}
+              priority={index === 0}
+              fetchPriority={index === 0 ? "high" : undefined}
+            />
             <figcaption className="meta mt-2">{shot.caption[lang]}</figcaption>
           </figure>
         );

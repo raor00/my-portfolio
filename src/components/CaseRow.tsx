@@ -13,9 +13,10 @@ interface CaseRowProps {
   /** Puts the media on the left on wide screens. */
   mediaFirst: boolean;
   placement: string;
+  priority?: boolean;
 }
 
-export function CaseRow({ project, lang, mediaFirst, placement }: CaseRowProps) {
+export function CaseRow({ project, lang, mediaFirst, placement, priority }: CaseRowProps) {
   const ui = getUi(lang);
   const hasMedia = project.shots.length > 0 || Boolean(project.scope);
   const results = [...project.results[lang].slice(0, 2), ...confirmedClaimTexts(`project:${project.slug}`, lang)];
@@ -26,7 +27,7 @@ export function CaseRow({ project, lang, mediaFirst, placement }: CaseRowProps) 
     <article className={`grid items-center gap-6 lg:gap-12 ${hasMedia ? "lg:grid-cols-2" : ""}`}>
       {hasMedia && (
         <div className={`min-w-0 ${mediaFirst ? "" : "lg:order-last [&>.shot-small]:lg:ml-auto"}`}>
-          <ProjectMedia project={project} lang={lang} placement={placement} />
+          <ProjectMedia project={project} lang={lang} placement={placement} priority={priority} />
         </div>
       )}
       <div className="min-w-0">

@@ -63,6 +63,7 @@ function Hero({ lang }: { lang: Lang }) {
                 height={wide.height}
                 sizes="(min-width: 1024px) 640px, 80vw"
                 priority
+                fetchPriority="high"
               />
             </Link>
             <Link className="shot-link hero-phone" href={href(fiapact)} {...track(fiapact)}>
