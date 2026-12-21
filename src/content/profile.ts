@@ -14,8 +14,12 @@ export const PROFILE = {
     en: "Rafael Oviedo is a software engineer (Universidad Alejandro de Humboldt) in Venezuela who builds custom software, SaaS, ERPs and AI agents, and runs paid campaigns on Meta Ads.",
   } satisfies Localized,
   bio: {
-    es: "Soy Rafael Oviedo, ingeniero en informática. Desarrollo sistemas full-stack con Next.js, Supabase y TypeScript, construyo agentes de IA con Claude y Codex e integro blockchain en Solana. También gestiono campañas en Meta Ads. Gané el Dev3pack Global Hackathon 2026 (#1 Venezuela, #28 de 386 proyectos).",
-    en: "I'm Rafael Oviedo, a software engineer. I build full-stack systems with Next.js, Supabase and TypeScript, develop AI agents with Claude and Codex, and integrate blockchain on Solana. I also run Meta Ads campaigns. I won the Dev3pack Global Hackathon 2026 (#1 Venezuela, #28 of 386 projects).",
+    es: "Soy Rafael Oviedo, ingeniero en informática. Desarrollo sistemas full-stack con Next.js, Supabase y TypeScript, construyo agentes de IA con Claude y Codex e integro blockchain en Solana. También gestiono campañas en Meta Ads. Quedé #1 de Venezuela y #28 de 386 proyectos en el Dev3pack Global Hackathon 2026.",
+    en: "I'm Rafael Oviedo, a software engineer. I build full-stack systems with Next.js, Supabase and TypeScript, develop AI agents with Claude and Codex, and integrate blockchain on Solana. I also run Meta Ads campaigns. I placed #1 in Venezuela and #28 of 386 projects at the Dev3pack Global Hackathon 2026.",
+  } satisfies Localized,
+  shortBio: {
+    es: "Trabajo en full stack con Next.js, Supabase y TypeScript, con agentes de IA sobre Claude y Codex, y con Solana.",
+    en: "I work full stack with Next.js, Supabase and TypeScript, with AI agents on Claude and Codex, and with Solana.",
   } satisfies Localized,
   location: { country: "Venezuela", countryCode: "VE" },
   email: CONTACT_EMAIL,

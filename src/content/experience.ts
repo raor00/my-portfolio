@@ -47,13 +47,13 @@ export const EXPERIENCE: readonly Experience[] = [
       es: [
         "Alquadre, un ERP white-label multi-tenant, en producción.",
         "ERPs privados en operación diaria: inventario, soporte, control financiero y facturación.",
-        "Ganador del Dev3pack Global Hackathon 2026 (#1 Venezuela, Top 9 LATAM, #28 de 386).",
+        "#1 de Venezuela, Top 9 LATAM y #28 de 386 proyectos en el Dev3pack Global Hackathon 2026.",
         "Agentes de IA en producto real con Claude API y Codex, sobre Next.js y Supabase.",
       ],
       en: [
         "Alquadre, a white-label multi-tenant ERP, running in production.",
         "Private ERPs running daily: inventory, support, financial control and invoicing.",
-        "Dev3pack Global Hackathon 2026 winner (#1 Venezuela, Top 9 LATAM, #28 of 386).",
+        "#1 in Venezuela, Top 9 LATAM and #28 of 386 projects at the Dev3pack Global Hackathon 2026.",
         "AI agents in real products with Claude API and Codex, on Next.js and Supabase.",
       ],
     },

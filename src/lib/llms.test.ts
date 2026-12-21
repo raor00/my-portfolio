@@ -25,8 +25,15 @@ describe("llms.txt", () => {
     expect(words).toBeLessThanOrEqual(600);
   });
 
-  // The short file lists services, projects, recognitions and profiles; FAQs and experience live in the full one.
-  test("lists every service, project, recognition and profile", () => {
+  // FAQs live only in the full file.
+  test("lists the bio, every service, project, experience period, recognition and profile", () => {
+    expect(short).toContain(PROFILE.shortBio.es);
+    for (const entry of EXPERIENCE) expect(short).toContain(`- ${entry.period.es}: ${entry.role.es}`);
+    for (const project of PROJECTS.filter((item) => item.featured)) {
+      const line = short.split("\n").find((text) => text.startsWith(`- [${project.title.es}](`))!;
+      expect(line, project.slug).toContain(`Stack: ${project.stack.join(", ")}.`);
+      if (project.liveUrl) expect(line, project.slug).toContain(`(${project.liveUrl})`);
+    }
     for (const service of SERVICES) expect(short).toContain(service.title.es);
     for (const project of PROJECTS) expect(short).toContain(`(${absoluteUrl(path("es", "project", project.slug))})`);
     for (const item of RECOGNITIONS) expect(short).toContain(item.title.es);

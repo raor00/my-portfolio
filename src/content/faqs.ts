@@ -12,8 +12,8 @@ export const FAQS: readonly Faq[] = [
   {
     question: { es: "¿Quién es Rafael Oviedo?", en: "Who is Rafael Oviedo?" },
     answer: {
-      es: "Soy Rafael Oviedo, ingeniero en informática en Venezuela, full stack developer y AI agent engineer. Construyo plataformas a medida (ERPs, comercio y SaaS) y agentes de IA, y gané el Dev3pack Global Hackathon 2026 (#1 Venezuela, #28 de 386 proyectos).",
-      en: "I'm Rafael Oviedo, a software engineer in Venezuela, full stack developer and AI agent engineer. I build custom platforms (ERPs, commerce and SaaS) and AI agents, and I won the Dev3pack Global Hackathon 2026 (#1 Venezuela, #28 of 386 projects).",
+      es: "Soy Rafael Oviedo, ingeniero en informática en Venezuela, full stack developer y AI agent engineer. Construyo plataformas a medida (ERPs, comercio y SaaS) y agentes de IA, y quedé #1 de Venezuela y #28 de 386 proyectos en el Dev3pack Global Hackathon 2026.",
+      en: "I'm Rafael Oviedo, a software engineer in Venezuela, full stack developer and AI agent engineer. I build custom platforms (ERPs, commerce and SaaS) and AI agents, and I placed #1 in Venezuela and #28 of 386 projects at the Dev3pack Global Hackathon 2026.",
     },
   },
   {
@@ -40,8 +40,8 @@ export const FAQS: readonly Faq[] = [
   {
     question: { es: "¿Haces software a medida o solo sitios?", en: "Do you build custom software or just websites?" },
     answer: {
-      es: "Las dos cosas. He puesto en producción ERPs de inventario, plataformas de tickets, wallets en Solana, marketplaces con agentes de IA y e-commerce.",
-      en: "Both. I have shipped inventory ERPs, ticketing platforms, Solana wallets, AI agent marketplaces and e-commerce.",
+      es: "Las dos cosas. He construido ERPs de inventario, plataformas de tickets, wallets en Solana, marketplaces con agentes de IA y e-commerce.",
+      en: "Both. I have built inventory ERPs, ticketing platforms, Solana wallets, AI agent marketplaces and e-commerce.",
     },
   },
   {

@@ -21,19 +21,38 @@ export function renderLlmsTxt(claims: readonly Claim[] = CLAIMS): string {
     const extra = confirmedClaimTexts(`service:${service.id}`, "es", claims);
     return `- ${link(service.title.es, `${absoluteUrl(path("es", "contact"))}?servicio=${service.id}`)}: ${[service.promise.es, ...extra].join(" ")}`;
   });
-  const projects = PROJECTS.map((project) => {
-    const extra = confirmedClaimTexts(`project:${project.slug}`, "es", claims);
-    return `- ${projectLink("es", project.slug, project.title.es)}: ${[project.summary.es, ...extra].join(" ")}`;
+  const featured = PROJECTS.filter((project) => project.featured).map((project) => {
+    const line = [
+      `- ${projectLink("es", project.slug, project.title.es)}: ${project.summary.es}`,
+      ...confirmedClaimTexts(`project:${project.slug}`, "es", claims),
+      `Stack: ${project.stack.join(", ")}.`,
+      project.liveUrl && link("En vivo", project.liveUrl),
+    ];
+    return line.filter(Boolean).join(" ");
   });
+  const others = PROJECTS.filter((project) => !project.featured).map((project) =>
+    [projectLink("es", project.slug, project.title.es), ...confirmedClaimTexts(`project:${project.slug}`, "es", claims)].join(" "),
+  );
+  const experience = EXPERIENCE.map((entry) =>
+    [
+      `- ${entry.period.es}: ${entry.role.es}, ${entry.company.es.replace(/\.$/, "")}.`,
+      ...confirmedClaimTexts(`experience:${entry.id}`, "es", claims),
+    ].join(" "),
+  );
 
   return [
     `# ${PROFILE.name} (${PROFILE.alternateNames[0]})`,
     `> ${PROFILE.positioning.es}`,
     `English summary: ${PROFILE.positioning.en}`,
+    PROFILE.shortBio.es,
     "## Servicios",
     services.join("\n"),
-    "## Proyectos",
-    projects.join("\n"),
+    "## Proyectos destacados",
+    featured.join("\n"),
+    "## Otros proyectos",
+    `- ${others.join(", ")}`,
+    "## Experiencia",
+    experience.join("\n"),
     "## Reconocimientos",
     RECOGNITIONS.map((item) => {
       const title = item.project ? projectLink("es", item.project, item.title.es) : item.title.es;
@@ -47,14 +66,12 @@ export function renderLlmsTxt(claims: readonly Claim[] = CLAIMS): string {
     ].join("\n"),
     "## Páginas",
     [
-      `- ${pageLink("es", "home", "Inicio")}: servicios, casos de estudio y preguntas frecuentes.`,
-      `- ${pageLink("es", "projects", "Proyectos")}: todos los casos.`,
-      `- ${pageLink("es", "about", "Sobre mí")}: trayectoria y stack.`,
+      `- ${pageLink("es", "home", "Inicio")}, ${pageLink("es", "projects", "Proyectos")}, ${pageLink("es", "about", "Sobre mí")}`,
       `- ${pageLink("es", "tokenmaxxing", "Tokenmaxxing")}: consumo diario de tokens de IA.`,
-      `- ${pageLink("en", "home", "English version")}: the same site in English.`,
+      `- ${pageLink("en", "home", "English version")}`,
     ].join("\n"),
     "## Optional",
-    `- ${link("llms-full.txt", `${SITE_URL}/llms-full.txt`)}: experiencia, preguntas frecuentes y el detalle de cada proyecto (en inglés).`,
+    `- ${link("llms-full.txt", `${SITE_URL}/llms-full.txt`)}: preguntas frecuentes y el detalle de cada proyecto (en inglés).`,
   ].join("\n\n") + "\n";
 }
 
