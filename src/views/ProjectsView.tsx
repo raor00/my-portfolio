@@ -1,4 +1,5 @@
 import { CaseRow } from "@/components/CaseRow";
+import { ClosingCta } from "@/components/ClosingCta";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { SmartLink } from "@/components/links";
 import { PageShell } from "@/components/PageShell";
@@ -42,7 +43,7 @@ export function ProjectsView({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
-      <Section track="more" labelledBy="more-title" tone="mist">
+      <Section track="more" labelledBy="more-title">
         <h2 id="more-title" className="display-3">
           {ui.projects.moreTitle}
         </h2>
@@ -71,6 +72,8 @@ export function ProjectsView({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </Section>
+
+      <ClosingCta lang={lang} href={path(lang, "contact")} placement="projects" />
     </PageShell>
   );
 }

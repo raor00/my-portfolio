@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ClosingCta } from "@/components/ClosingCta";
 import { JsonLdScript } from "@/components/JsonLdScript";
-import { ButtonLink, SmartLink, TextLink } from "@/components/links";
+import { SmartLink, TextLink } from "@/components/links";
 import { PageShell } from "@/components/PageShell";
 import { shotShape } from "@/components/ProjectMedia";
 import { Container } from "@/components/Section";
@@ -157,20 +158,12 @@ export function ProjectView({ lang, slug }: { lang: Lang; slug: string }) {
           </nav>
         </Container>
 
-        <section className="section tone-mist" aria-labelledby="case-cta" data-track-section="case_cta">
-          <Container>
-            <h2 id="case-cta" className="display-3">
-              {ui.caseStudy.ctaTitle}
-            </h2>
-            <ButtonLink
-              className="mt-8"
-              href={contactHref(lang, { proyecto: slug, servicio: project.service })}
-              {...eventAttrs("cta_hire_click", "case", slug)}
-            >
-              {ui.actions.startProject}
-            </ButtonLink>
-          </Container>
-        </section>
+        <ClosingCta
+          lang={lang}
+          href={contactHref(lang, { proyecto: slug, servicio: project.service })}
+          placement="case"
+          slug={slug}
+        />
       </article>
     </PageShell>
   );
