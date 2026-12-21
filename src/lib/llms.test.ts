@@ -70,6 +70,7 @@ describe("llms output", () => {
       expect(renderLlmsTxt(confirmed)).toContain(claim.text.es);
       expect(renderLlmsFullTxt(confirmed)).toContain(claim.text.en);
     }
+    expect(renderLlmsTxt(confirmed).trim().split(/\s+/).length).toBeLessThanOrEqual(600);
   });
 
   test("is served by routes, not by static files", async () => {

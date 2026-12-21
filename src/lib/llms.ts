@@ -33,11 +33,9 @@ export function renderLlmsTxt(claims: readonly Claim[] = CLAIMS): string {
   const others = PROJECTS.filter((project) => !project.featured).map((project) =>
     [projectLink("es", project.slug, project.title.es), ...confirmedClaimTexts(`project:${project.slug}`, "es", claims)].join(" "),
   );
-  const experience = EXPERIENCE.map((entry) =>
-    [
-      `- ${entry.period.es}: ${entry.role.es}, ${entry.company.es.replace(/\.$/, "")}.`,
-      ...confirmedClaimTexts(`experience:${entry.id}`, "es", claims),
-    ].join(" "),
+  // Experience claims repeat the project and service ones, which already appear above.
+  const experience = EXPERIENCE.map(
+    (entry) => `- ${entry.period.es}: ${entry.role.es}, ${entry.company.es.replace(/\.$/, "")}.`,
   );
 
   return [
