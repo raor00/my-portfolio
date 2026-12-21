@@ -111,7 +111,7 @@ const es = {
       emailInvalid: "Escribe un correo válido",
       messageRequired: "El mensaje es obligatorio",
       messageMin: "Escribe al menos 10 caracteres",
-      sendFailed: "No se pudo enviar. Escríbeme a devraor00@gmail.com",
+      rateLimited: "Espera unos segundos antes de enviar otro mensaje.",
     },
   },
   footer: {
@@ -238,7 +238,7 @@ const en: Ui = {
       emailInvalid: "Enter a valid email",
       messageRequired: "Message is required",
       messageMin: "Enter at least 10 characters",
-      sendFailed: "Could not send. Email me at devraor00@gmail.com",
+      rateLimited: "Wait a few seconds before sending another message.",
     },
   },
   footer: {
