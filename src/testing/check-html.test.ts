@@ -27,6 +27,11 @@ describe("check:html", () => {
     expect(decodeEntities("&amp; &#x27; &#233;")).toBe("& ' é");
   });
 
+  test("lets a live cost print an unconfirmed-looking figure, but not the copy around it", () => {
+    expect(errorsFor(html({ body: '<section data-live="true"><dl><dd>$3,000</dd></dl></section>' }))).toBe("");
+    expect(errorsFor(html({ body: '<section data-live="true"><dd>$1</dd></section><p>$3,000</p>' }))).toContain("unconfirmed figure");
+  });
+
   test("reports each kind of breakage", () => {
     expect(errorsFor(html({ lang: "en" }))).toContain("<html lang>");
     expect(errorsFor(html({ body: "<h1>Otro</h1>" }))).toContain("2 H1");
