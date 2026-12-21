@@ -39,11 +39,21 @@ pnpm build           # compilación de producción
 pnpm start           # sirve la compilación
 pnpm lint
 pnpm check:content   # pruebas (bun test): contenido, SEO, llms.txt, analítica y formulario
+pnpm check           # pruebas, tsc y lint
+pnpm check:html      # revisa el HTML generado; requiere un build previo
 pnpm tokenmaxxing    # regenera src/data/tokenmaxxing.json desde los registros locales
 pnpm exec tsc --noEmit
 ```
 
 Las pruebas necesitan [Bun](https://bun.sh).
+
+Para revisar lo que reciben los buscadores, compila y revisa el HTML:
+
+```bash
+pnpm build && pnpm check:html
+```
+
+`check:html` lee `.next/server/app` y comprueba cada página pública en los dos idiomas: texto principal, `lang`, título y descripción únicos, canonical y hreflang, enlace a `llms.txt`, imagen social, un solo H1, JSON-LD, FAQ igual al texto visible y enlaces internos. Las zonas marcadas con `data-live` (cifras de Tokenmaxxing) quedan fuera de las revisiones de texto.
 
 ## Variables de entorno
 

@@ -1,7 +1,7 @@
 # Pendientes por confirmar
 
 Marca cada punto cuando lo confirmes. Las rutas son relativas a la raíz del repo.
-Las páginas actuales todavía leen `src/config/data.ts`, así que lo de abajo aplica al contenido nuevo (`src/content/`) y a las páginas rediseñadas.
+Las páginas leen todo de `src/content/`.
 
 ## Cifras sin publicar
 
@@ -23,9 +23,9 @@ Las páginas actuales todavía leen `src/config/data.ts`, así que lo de abajo a
 - [ ] **«Respondo en menos de 24 horas».**
   - Dónde aparece: contacto, preguntas frecuentes, `llms.txt` y la descripción de la página de contacto.
   - Al confirmar: no cambia nada. Si no puedes cumplirlo, se quita de `src/content/faqs.ts`, `src/i18n/ui.ts`, `src/lib/llms.ts` y `src/lib/metadata.ts`.
-- [ ] **Inicio como freelance: 2022 o 2025.** Los datos del sitio dicen 2022 y `AGENTS.md` dice 2025 (y Meta Ads desde 2023).
+- [ ] **Inicio como freelance: 2022 o 2025.** El sitio publica 2022; las notas anteriores del repo decían 2025 (y Meta Ads desde 2023).
   - Dónde aparece: experiencia en Sobre mí y `llms-full.txt`.
-  - Al confirmar: se corrige el período en `src/content/experience.ts` o se actualiza `AGENTS.md`.
+  - Al confirmar: si no es 2022, se corrige el período en `src/content/experience.ts`.
 - [ ] **Stack de Alquadre: Prisma o NestJS.** La ficha del proyecto dice Prisma y la lista de plataformas anterior decía NestJS. Se publicó Prisma.
   - Al confirmar: si usa NestJS, se añade a `stack` en `src/content/projects.ts`.
 - [ ] **Nombre del agente de Tropico: Carlos o Guacama.** Las capturas dicen Guacama y los textos anteriores decían Carlos. Ahora se escribe «un agente de IA financiero», sin nombre.
@@ -51,11 +51,9 @@ Las páginas actuales todavía leen `src/config/data.ts`, así que lo de abajo a
 
 ## Repositorios y limpieza
 
-- [ ] **Cinco repositorios responden 404 (privados):** `raor00/Tropico`, `raor00/v0-ip-hone-store-erp`, `raor00/alcuadre`, `raor00/Heavenly` y `churupitos/frontend-churupitos`. El contenido nuevo no los enlaza.
+- [ ] **Cinco repositorios responden 404 (privados):** `raor00/Tropico`, `raor00/v0-ip-hone-store-erp`, `raor00/alcuadre`, `raor00/Heavenly` y `churupitos/frontend-churupitos`. El sitio no los enlaza.
   - Al confirmar: si haces público alguno, se añade `repoUrl` al proyecto y se ajusta la prueba en `src/testing/guards.ts`.
 - [ ] **`raor00/dolarYA`.** No estaba entre los que se sabe que funcionan ni entre los que fallan, así que no se enlazó.
   - Al confirmar que es público: se añade `repoUrl` en `src/content/projects.ts`.
 - [ ] **`public/logo.png` (608 KB) ya no se usa.** El JSON-LD apunta ahora a `/icons/icon-512.png`.
   - Recomendación: borrarlo con `git rm public/logo.png`.
-- [ ] **`src/app/api/github/repos/route.ts` es un proxy abierto que nada en `src` usa.**
-  - Recomendación: eliminarlo.
