@@ -8,6 +8,7 @@ import { PROJECTS, STATUS_LABELS } from "@/content/projects";
 import { RECOGNITIONS } from "@/content/recognitions";
 import { SERVICES } from "@/content/services";
 import { STACK } from "@/content/stack";
+import { scopeSentence } from "./format";
 import type { Lang } from "@/content/types";
 import { path, type StaticRouteKey } from "./routes";
 import { SITE_URL, absoluteUrl } from "./site";
@@ -78,7 +79,7 @@ export function renderLlmsFullTxt(claims: readonly Claim[] = CLAIMS): string {
     [
       `### ${service.title.en}`,
       [service.promise.en, ...confirmedClaimTexts(`service:${service.id}`, "en", claims)].join(" "),
-      `Includes: ${service.scope.en.join(", ")}.`,
+      `Includes: ${scopeSentence(service.scope.en, "en")}`,
     ].join("\n\n"),
   );
 

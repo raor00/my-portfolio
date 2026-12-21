@@ -5,7 +5,7 @@
   --paper: #ffffff;
   --mist: #f1f5f3;
   --line: #d9e2de;
-  --line-strong: #8a9a94;
+  --line-strong: #7c8c86;
   --ink: #14231f;
   --ink-2: #4d5f59;
   --petrol: #0f3d36;
@@ -34,6 +34,12 @@
 @media (min-width: 640px) {
   :root {
     --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --step-hero: clamp(2.75rem, 0.75rem + 3.6vw, 4rem);
   }
 }
 
@@ -130,6 +136,10 @@
 
   .section {
     padding-block: var(--section-space);
+  }
+
+  .section-compact {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
   }
 
   .tone-mist {
@@ -358,6 +368,12 @@
     transform: scale(1.015);
   }
 
+  /* A bare shot, outside a backdrop, carries the media radius itself. */
+  .shot-wide,
+  .shot-small {
+    border-radius: 14px;
+  }
+
   /* Never upscale past the intrinsic width of the source. */
   .shot-small {
     max-width: 512px;
@@ -381,6 +397,30 @@
     bottom: 4%;
     width: 24%;
     box-shadow: 0 0 0 4px var(--mist);
+  }
+
+  /* Wide screens: the desktop shot bleeds off the panel and the phone rides over it. */
+  @media (min-width: 1024px) {
+    .hero-media {
+      overflow: hidden;
+      padding: 6% 0 10% 6%;
+    }
+
+    .hero-wide {
+      width: 116%;
+    }
+
+    .hero-wide:focus-visible,
+    .hero-phone:focus-visible {
+      outline-offset: -3px;
+    }
+
+    .hero-phone {
+      right: 5%;
+      bottom: 5%;
+      width: 31%;
+      box-shadow: 0 0 0 5px var(--mist);
+    }
   }
 
   .gallery {
@@ -423,22 +463,6 @@
   /* ── Lists ──────────────────────────────────────────────── */
   .ruled > * + * {
     border-top: 1px solid var(--line);
-  }
-
-  .inline-list {
-    display: inline;
-  }
-
-  .inline-list li {
-    display: inline;
-  }
-
-  .inline-list li:not(:last-child)::after {
-    content: ", ";
-  }
-
-  .inline-list li:last-child::after {
-    content: ".";
   }
 
   .breadcrumb li + li::before {

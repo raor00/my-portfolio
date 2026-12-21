@@ -25,7 +25,7 @@ export function CaseRow({ project, lang, mediaFirst, placement }: CaseRowProps) 
   return (
     <article className={`grid items-center gap-6 lg:gap-12 ${hasMedia ? "lg:grid-cols-2" : ""}`}>
       {hasMedia && (
-        <div className={`min-w-0 ${mediaFirst ? "" : "lg:order-last"}`}>
+        <div className={`min-w-0 ${mediaFirst ? "" : "lg:order-last [&>.shot-small]:lg:ml-auto"}`}>
           <ProjectMedia project={project} lang={lang} placement={placement} />
         </div>
       )}

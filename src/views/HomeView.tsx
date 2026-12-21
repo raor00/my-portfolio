@@ -16,11 +16,10 @@ import type { Lang } from "@/content/types";
 import tokenmaxxing from "@/data/tokenmaxxing.json";
 import { getUi } from "@/i18n/ui";
 import { eventAttrs } from "@/lib/analytics";
+import { LOCALES, formatTokens, scopeSentence } from "@/lib/format";
 import { homeGraph } from "@/lib/jsonld";
 import { contactHref, path } from "@/lib/routes";
 import { SERVICE_IDS, whatsappUrl } from "@/lib/site";
-
-const LOCALES: Record<Lang, string> = { es: "es-VE", en: "en-US" };
 
 /** Content slugs are checked by the test suite, so a miss is a programming error. */
 function requireProject(slug: string): Project {
@@ -35,7 +34,7 @@ function aiUsageSentence(lang: Lang): string {
     new Date(`${tokenmaxxing.firstUsageDate}T00:00:00Z`),
   );
   return getUi(lang)
-    .home.aiUsageSentence.replace("{tokens}", number.format(tokenmaxxing.totals.processedTokens))
+    .home.aiUsageSentence.replace("{tokens}", formatTokens(tokenmaxxing.totals.processedTokens, lang))
     .replace("{sessions}", number.format(tokenmaxxing.totals.sessions))
     .replace("{date}", since);
 }
@@ -51,8 +50,8 @@ function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section className="pt-8 pb-16 sm:pt-16 lg:pb-24" aria-labelledby="hero-title" data-track-section="hero">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-12">
-        <div className="min-w-0 lg:col-span-7">
+      <div className="container-page grid items-center gap-10 lg:grid-cols-2">
+        <div className="min-w-0">
           <h1 id="hero-title" className="display-hero">
             {ui.home.heroTitle}
           </h1>
@@ -64,15 +63,15 @@ function Hero({ lang }: { lang: Lang }) {
             <TextLink href={path(lang, "projects")}>{ui.actions.seeProjects}</TextLink>
           </div>
         </div>
-        <figure className="min-w-0 lg:col-span-5">
+        <figure className="min-w-0">
           <div className="hero-media">
-            <Link className="shot-link" href={href(tropico)} {...track(tropico)}>
+            <Link className="shot-link hero-wide" href={href(tropico)} {...track(tropico)}>
               <Image
                 src={wide.src}
                 alt={wide.alt[lang]}
                 width={wide.width}
                 height={wide.height}
-                sizes="(min-width: 1024px) 380px, 80vw"
+                sizes="(min-width: 1024px) 640px, 80vw"
                 priority
               />
             </Link>
@@ -82,7 +81,7 @@ function Hero({ lang }: { lang: Lang }) {
                 alt={phone.alt[lang]}
                 width={phone.width}
                 height={phone.height}
-                sizes="(min-width: 1024px) 120px, 24vw"
+                sizes="(min-width: 1024px) 180px, 24vw"
               />
             </Link>
           </div>
@@ -104,7 +103,7 @@ function Hero({ lang }: { lang: Lang }) {
 
 function Recognitions({ lang }: { lang: Lang }) {
   return (
-    <Section track="recognitions" labelledBy="recognitions-title" tone="mist">
+    <Section track="recognitions" labelledBy="recognitions-title" tone="mist" compact>
       <h2 id="recognitions-title" className="display-3">
         {getUi(lang).home.recognitionsTitle}
       </h2>
@@ -148,14 +147,10 @@ function Services({ lang }: { lang: Lang }) {
                 <p className="prose">
                   {[service.promise[lang], ...confirmedClaimTexts(`service:${service.id}`, lang)].join(" ")}
                 </p>
-                <div className="prose muted mt-3">
+                <p className="prose muted mt-3">
                   <strong className="text-ink">{ui.home.serviceIncludes}: </strong>
-                  <ul className="inline-list">
-                    {service.scope[lang].map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                  {scopeSentence(service.scope[lang], lang)}
+                </p>
                 <div className="mt-2 flex flex-wrap gap-x-6">
                   <TextLink
                     href={contactHref(lang, { servicio: service.id })}
@@ -168,7 +163,7 @@ function Services({ lang }: { lang: Lang }) {
                       href={path(lang, "project", related.slug)}
                       {...eventAttrs("project_card_open", "services", related.slug)}
                     >
-                      {ui.actions.seeRelatedProject}: {related.title[lang]}
+                      {ui.actions.seeExample}: {related.title[lang]}
                     </TextLink>
                   )}
                 </div>
@@ -223,7 +218,7 @@ function Process({ lang }: { lang: Lang }) {
 function AiUsage({ lang }: { lang: Lang }) {
   const ui = getUi(lang);
   return (
-    <Section track="ai" labelledBy="ai-title" tone="mist">
+    <Section track="ai" labelledBy="ai-title" tone="mist" compact>
       <h2 id="ai-title" className="display-3">
         {ui.home.aiUsageTitle}
       </h2>
@@ -238,16 +233,18 @@ function AiUsage({ lang }: { lang: Lang }) {
 function Faq({ lang }: { lang: Lang }) {
   return (
     <Section track="faq" labelledBy="faq-title">
-      <h2 id="faq-title" className="display-3">
-        {getUi(lang).home.faqTitle}
-      </h2>
-      <div className="faq ruled mt-8 max-w-3xl">
-        {FAQS.map((faq, index) => (
-          <details key={faq.question.en} name="faq" open={index === 0}>
-            <summary>{faq.question[lang]}</summary>
-            <p className="prose muted pb-5">{faq.answer[lang]}</p>
-          </details>
-        ))}
+      <div className="grid gap-8 lg:grid-cols-12">
+        <h2 id="faq-title" className="display-3 lg:col-span-4">
+          {getUi(lang).home.faqTitle}
+        </h2>
+        <div className="faq ruled lg:col-span-8">
+          {FAQS.map((faq, index) => (
+            <details key={faq.question.en} name="faq" open={index === 0}>
+              <summary>{faq.question[lang]}</summary>
+              <p className="prose muted pb-5">{faq.answer[lang]}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </Section>
   );

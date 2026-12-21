@@ -12,12 +12,14 @@ interface SectionProps {
   /** Id of the heading that names the section. */
   labelledBy: string;
   tone?: Tone;
+  /** Less padding, for short sections that would otherwise float. */
+  compact?: boolean;
   children: React.ReactNode;
 }
 
-export function Section({ track, labelledBy, tone = "paper", children }: SectionProps) {
+export function Section({ track, labelledBy, tone = "paper", compact = false, children }: SectionProps) {
   return (
-    <section className={`section ${TONES[tone]}`} aria-labelledby={labelledBy} data-track-section={track}>
+    <section className={`${compact ? "section-compact" : "section"} ${TONES[tone]}`} aria-labelledby={labelledBy} data-track-section={track}>
       <Container>{children}</Container>
     </section>
   );
