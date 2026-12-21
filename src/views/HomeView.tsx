@@ -222,7 +222,9 @@ function AiUsage({ lang }: { lang: Lang }) {
       <h2 id="ai-title" className="display-3">
         {ui.home.aiUsageTitle}
       </h2>
-      <p className="prose display-1 mt-6">{aiUsageSentence(lang)}</p>
+      <p className="prose display-1 mt-6" data-live>
+        {aiUsageSentence(lang)}
+      </p>
       <TextLink className="mt-3" href={path(lang, "tokenmaxxing")}>
         {ui.home.aiUsageLink}
       </TextLink>

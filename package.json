@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "check:content": "bun test src",
+    "check:html": "bun src/testing/check-html.ts",
+    "check": "bun test src && tsc --noEmit && next lint",
     "tokenmaxxing": "bun scripts/tokenmaxxing/index.ts"
   },
   "dependencies": {
