@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { attributionLines, sanitizeAttribution, type Attribution } from "@/lib/attribution";
 import { CONTACT_EMAIL, isServiceId } from "@/lib/site";
 
 const MAX_NAME = 80;
@@ -16,6 +17,7 @@ interface ContactBody {
   servicio?: unknown;
   empresa?: unknown;
   website?: unknown;
+  origen?: unknown;
 }
 
 function asString(value: unknown, max: number) {
@@ -59,7 +61,9 @@ function buildBodies(input: {
   mensaje: string;
   servicio: string;
   empresa: string;
+  origen: Attribution;
 }) {
+  const origin = attributionLines(input.origen);
   const subject = input.servicio
     ? `Nuevo proyecto (${input.servicio}) — ${input.nombre}`
     : `Nuevo proyecto — ${input.nombre}`;
@@ -71,6 +75,7 @@ function buildBodies(input: {
     input.servicio ? `Servicio: ${input.servicio}` : null,
     "",
     input.mensaje,
+    ...(origin.length ? ["", "Origen", ...origin] : []),
   ]
     .filter((line) => line !== null)
     .join("\n");
@@ -83,6 +88,7 @@ function buildBodies(input: {
     ${input.servicio ? `<p><strong>Servicio:</strong> ${escapeHtml(input.servicio)}</p>` : ""}
     <p><strong>Mensaje:</strong></p>
     <p>${escapeHtml(input.mensaje).replace(/\n/g, "<br/>")}</p>
+    ${origin.length ? `<p><strong>Origen:</strong><br/>${origin.map(escapeHtml).join("<br/>")}</p>` : ""}
   `;
 
   return { subject, text, html };
@@ -129,6 +135,7 @@ async function sendWithFormSubmit(payload: {
   servicio: string;
   empresa: string;
   subject: string;
+  origen: Attribution;
 }) {
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`, {
     method: "POST",
@@ -142,6 +149,8 @@ async function sendWithFormSubmit(payload: {
       message: payload.mensaje,
       servicio: payload.servicio || "no especificado",
       empresa: payload.empresa || "—",
+      // Prefixed so attribution can never override a FormSubmit option.
+      ...Object.fromEntries(Object.entries(payload.origen).map(([key, value]) => [`origen_${key}`, value])),
       _subject: payload.subject,
       _template: "table",
       _captcha: "false",
@@ -173,6 +182,9 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 });
   }
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 });
+  }
 
   if (asString(body.website, 200)) {
     return NextResponse.json({ ok: true });
@@ -189,12 +201,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Datos incompletos" }, { status: 400 });
   }
 
-  const payload = buildBodies({ nombre, email, mensaje, servicio, empresa });
+  const origen = sanitizeAttribution(body.origen);
+  const payload = buildBodies({ nombre, email, mensaje, servicio, empresa, origen });
 
   try {
     const sent =
       (await sendWithResend({ ...payload, replyTo: email })) ||
-      (await sendWithFormSubmit({ nombre, email, mensaje, servicio, empresa, subject: payload.subject }));
+      (await sendWithFormSubmit({ nombre, email, mensaje, servicio, empresa, origen, subject: payload.subject }));
 
     if (!sent) {
       return NextResponse.json(
