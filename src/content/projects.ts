@@ -37,6 +37,8 @@ export interface Project {
   problem: Localized;
   solution: Localized;
   results: Localized<string[]>;
+  /** Modules named in the description, shown where a case has no screenshots. */
+  scope?: Localized<string[]>;
   stack: string[];
   shots: Shot[];
   /** Keeps the shots out of metadata, OG images and structured data. */
@@ -275,6 +277,10 @@ export const PROJECTS: readonly Project[] = [
         "Better internal control to prioritize and close tickets.",
         "Solid foundation to scale support operations.",
       ],
+    },
+    scope: {
+      es: ["Tickets", "Seguimiento de casos", "Estados", "Control operativo"],
+      en: ["Ticketing", "Case tracking", "Status workflows", "Operational control"],
     },
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Workflow"],
     shots: [],

@@ -15,7 +15,27 @@ export type AnalyticsEvent =
   | "project_card_open"
   | "project_demo_open"
   | "language_switch"
-  | "cv_download";
+  | "cv_download"
+  | "whatsapp_click"
+  | "email_click"
+  | "linkedin_click"
+  | "github_click"
+  | "project_live_click"
+  | "section_view"
+  | "contact_form_start";
+
+export interface EventAttrs {
+  "data-event": AnalyticsEvent;
+  "data-event-placement": string;
+  "data-event-slug"?: string;
+}
+
+/** Server components declare events as data; a delegated client listener reports them. */
+export const eventAttrs = (event: AnalyticsEvent, placement: string, slug?: string): EventAttrs => ({
+  "data-event": event,
+  "data-event-placement": placement,
+  ...(slug ? { "data-event-slug": slug } : {}),
+});
 
 export function trackEvent(event: AnalyticsEvent, properties?: Record<string, string | number | boolean>): void {
   if (typeof window === "undefined") return;

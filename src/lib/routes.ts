@@ -16,6 +16,12 @@ export function path(lang: Lang, key: RouteKey, slug?: string): string {
   return `${SEGMENTS[lang].projects}/${slug}`;
 }
 
+/** The contact page with the service or the reference project preselected. */
+export function contactHref(lang: Lang, query: { servicio?: string; proyecto?: string }): string {
+  const search = new URLSearchParams(query).toString();
+  return search ? `${path(lang, "contact")}?${search}` : path(lang, "contact");
+}
+
 /** The same page in the other language; unknown paths fall back to its home. */
 export function alternatePath(pathname: string): string {
   const clean = pathname.replace(/(?<=.)\/+$/, "");
