@@ -112,3 +112,34 @@ describe("pricing lookup", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 });
+
+describe("antigravity pricing", () => {
+  const table: PriceTable = {
+    "gemini-4-neon": entry(9, 9),
+    "gemini/gemini-4-neon": entry(3, 15),
+    "gemini/gemini-4-hydrogen": entry(1.5, 7.5),
+    "gemini/gemini-4-helium": {},
+    "gemini/gemini-4-helium-eap": entry(1.5, 7.5),
+    "claude-opus-4-6": entry(5, 25),
+  };
+
+  test("prices through the gemini/ namespace", () => {
+    expect(findPrice(table, "antigravity", "gemini-4-neon")?.input).toBe(3);
+  });
+
+  test("maps internal ids and Claude effort suffixes for the lookup only", () => {
+    for (const model of ["gemini-4-neon-b", "gemini-pro-orchestrator-neon"]) {
+      expect(findPrice(table, "antigravity", model)?.input).toBe(3);
+    }
+    expect(findPrice(table, "antigravity", "gemini-flash-worker-agy")?.input).toBe(1.5);
+    for (const effort of ["low", "medium", "high", "xhigh"]) {
+      expect(findPrice(table, "antigravity", `claude-opus-4-6-${effort}`)?.input).toBe(5);
+    }
+    // Aliases belong to Antigravity; other providers are untouched.
+    expect(findPrice(table, "nan", "claude-opus-4-6-high")).toBeNull();
+  });
+
+  test("leaves Helium unpriced", () => {
+    expect(findPrice(table, "antigravity", "gemini-4-helium")).toBeNull();
+  });
+});

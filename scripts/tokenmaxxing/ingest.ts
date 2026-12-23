@@ -1,5 +1,6 @@
 import type { Database } from "bun:sqlite";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { SOURCES } from "./config";
 import { baseName, listFilesRecursive, type FileStat } from "./lines";
 import { countByAgent, countRows, getSourceFile, setSourceFile, sourceFileUnchanged, upsertUsage } from "./ledger";
@@ -10,6 +11,7 @@ import { readGrokFile } from "./parsers/grok";
 import { readPiFile } from "./parsers/pi";
 import { copyOpencodeDb, readOpencodeRows, readOpencodeV2Rows } from "./parsers/opencode";
 import { copyDevinDb, readDevinRows } from "./parsers/devin";
+import { antigravitySignature, readAntigravityDb } from "./parsers/antigravity";
 import { buildStatsRows, computeUndatedRemainder, parseStatsCache, type StatsCache, type UndatedRemainderModel } from "./parsers/statsCache";
 import type { RawUsage } from "./parsers/types";
 
@@ -25,6 +27,10 @@ export interface IngestStats {
   statsDatesSkipped: number;
   /** True when the stats cache could not be read. */
   statsCacheMissing: boolean;
+  /** Antigravity generations skipped because no step could date them. */
+  antigravityUndated: number;
+  /** Antigravity DBs that could not be read; retried on the next run. */
+  antigravityDbErrors: number;
 }
 
 export interface IngestResult {
@@ -72,6 +78,8 @@ export async function ingestAllSources(db: Database): Promise<IngestResult> {
     statsRows: 0,
     statsDatesSkipped: 0,
     statsCacheMissing: false,
+    antigravityUndated: 0,
+    antigravityDbErrors: 0,
   };
 
   const claudeFiles = listFilesRecursive(SOURCES.claudeProjects, ".jsonl");
@@ -110,6 +118,7 @@ export async function ingestAllSources(db: Database): Promise<IngestResult> {
   resetBrokenOpencodeSessions(db);
   ingestOpencode(db, stats);
   ingestDevin(db, stats);
+  ingestAntigravity(db, stats);
 
   const cache = loadStatsCache();
   let undatedRemainder: UndatedRemainderModel[] = [];
@@ -295,5 +304,54 @@ function ingestDevin(db: Database, stats: IngestStats): void {
     setSourceFile(db, DEVIN_WATERMARK_KEY, maxRowId, mtimeMs);
   } finally {
     copy.cleanup();
+  }
+}
+
+export interface AntigravityRoots {
+  /** Conversations directory of the Antigravity CLI. */
+  cli: string;
+  /** T3 providers directory; each hashed child holds its own conversations. */
+  t3Providers: string;
+}
+
+function antigravityDbs(roots: AntigravityRoots): FileStat[] {
+  let hashes: string[] = [];
+  try {
+    hashes = readdirSync(roots.t3Providers);
+  } catch {
+    hashes = [];
+  }
+  const dirs = [roots.cli, ...hashes.map((hash) => join(roots.t3Providers, hash, "antigravity-acp", "conversations"))];
+  // Sorted, so the copy that wins a duplicated id does not depend on the run.
+  return dirs.flatMap((dir) => listFilesRecursive(dir, ".db")).sort((a, b) => (a.path < b.path ? -1 : 1));
+}
+
+/** Ingests Antigravity conversations, one DB at a time, skipping unchanged ones. */
+export function ingestAntigravity(
+  db: Database,
+  stats: IngestStats,
+  roots: AntigravityRoots = { cli: SOURCES.antigravityCli, t3Providers: SOURCES.antigravityT3Providers },
+): void {
+  for (const { path } of antigravityDbs(roots)) {
+    const signature = antigravitySignature(path);
+    if (sourceFileUnchanged(db, path, signature.size, signature.mtimeMs)) {
+      stats.filesSkipped += 1;
+      continue;
+    }
+    try {
+      const { rows, undated } = readAntigravityDb(path);
+      db.transaction(() => {
+        for (const row of rows) {
+          // A response id repeats across roots and forks. `max-output` keeps the
+          // first copy, so a fork with other step times cannot move it.
+          if (upsertUsage(db, row, "max-output")) stats.rowsWritten += 1;
+        }
+        setSourceFile(db, path, signature.size, signature.mtimeMs);
+      })();
+      stats.filesRead += 1;
+      stats.antigravityUndated += undated;
+    } catch {
+      stats.antigravityDbErrors += 1;
+    }
   }
 }

@@ -32,6 +32,10 @@ export const SOURCES = {
   opencodeAuthFile: join(HOME, ".local", "share", "opencode", "auth.json"),
   /** Devin CLI SQLite sessions database. */
   devinDb: join(HOME, ".local", "share", "devin", "cli", "sessions.db"),
+  /** Antigravity CLI conversations, one SQLite DB each. */
+  antigravityCli: join(HOME, ".gemini", "antigravity-cli", "conversations"),
+  /** T3-hosted Antigravity: `<hash>/antigravity-acp/conversations/*.db`. */
+  antigravityT3Providers: join(HOME, ".t3", "userdata", "providers", "antigravity"),
 } as const;
 
 /**
@@ -76,6 +80,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   zai: "z.ai",
   ollama: "Ollama",
   devin: "Devin",
+  antigravity: "Antigravity",
 };
 
 export function providerLabel(provider: string): string {

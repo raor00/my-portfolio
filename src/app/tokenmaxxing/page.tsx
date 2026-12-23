@@ -108,8 +108,9 @@ const cardLift = { y: -2, transition: { duration: 0.2, ease: "easeOut" as const 
 
 /* ── Palette ─────────────────────────────────────────────── */
 /**
- * Eight slots, one per provider that can actually be co-visible in a window:
- * anthropic, nan, opencode-go, xai/grok, openai, lyber, deepseek, devin.
+ * Nine slots, one per provider that can actually be co-visible in a window:
+ * anthropic, nan, opencode-go, xai/grok, openai, lyber, deepseek, devin,
+ * antigravity.
  *
  * Checked with the dataviz palette validator (light mode), all pairs:
  * - normal-vision separation PASS (worst pair ΔE 15.8)
@@ -119,11 +120,15 @@ const cardLift = { y: -2, transition: { duration: 0.2, ease: "easeOut" as const 
  * - chroma floor and contrast vs surface pass for the original seven slots.
  *   Devin uses the eighth lime slot; legends and direct labels remain the
  *   redundant encoding because categorical color alone is not sufficient.
+ * - The ninth slot (slate, Antigravity) was NOT run through the validator; it
+ *   relies on the same legends and direct labels.
  *
  * The order here is the display order, never the ranking: a provider keeps its
  * color when its volume changes or when the period changes.
  */
-const channelColors = ["#d97706", "#2563eb", "#a21caf", "#db2777", "#0891b2", "#15803d", "#854d0e", "#65a30d"];
+const channelColors = ["#d97706", "#2563eb", "#a21caf", "#db2777", "#0891b2", "#15803d", "#854d0e", "#65a30d", "#334155"];
+/** Model hashing stays on the first eight, so adding a slot recolors no model. */
+const modelColorCount = 8;
 const neutralColor = "#a1a1aa";
 
 /** Amber belongs to Anthropic; every unmapped provider id stays neutral and folds into "Other". */
@@ -137,6 +142,7 @@ const providerSlots: Record<string, number> = {
   lyber: 5,
   deepseek: 6,
   devin: 7,
+  antigravity: 8,
 };
 
 function hasSlot(provider: string): boolean {
@@ -154,11 +160,11 @@ function hashOf(value: string): number {
   return hash;
 }
 
-/** Model series reuse the same seven slots; the provider badge keeps the provider color. */
+/** Model series reuse the first eight slots; the provider badge keeps the provider color. */
 function modelColor(provider: string, model: string): string {
   const slot = providerSlots[provider];
   const offset = slot === undefined ? 0 : slot;
-  return channelColors[(offset + hashOf(model)) % channelColors.length];
+  return channelColors[(offset + hashOf(model)) % modelColorCount];
 }
 
 /* ── Formatting ──────────────────────────────────────────── */

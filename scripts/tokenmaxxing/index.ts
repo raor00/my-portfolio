@@ -73,6 +73,7 @@ async function main(): Promise<void> {
       `models=${output.models.length} unpriced=${output.unpricedModels.length} ` +
       `stats-rows=${stats.statsRows} stats-dates-skipped=${stats.statsDatesSkipped}` +
       `${stats.statsCacheMissing ? " stats-cache=missing" : ""} ` +
+      `antigravity-undated=${stats.antigravityUndated} antigravity-db-errors=${stats.antigravityDbErrors} ` +
       `undated=${undatedRemainder.length}models/${output.totals.undatedTokens}tok ` +
       `$${output.totals.undatedCostUsd} ${quotaSummary}`,
   );

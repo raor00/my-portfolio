@@ -38,6 +38,7 @@ const PROVIDER_PREFIXES: Record<string, string[]> = {
   "opencode-go": ["opencode_go/"],
   "opencode-zen": ["opencode_go/", "opencode/"],
   zai: ["zai/"],
+  antigravity: ["gemini/"],
 };
 
 function prefixCandidates(provider: string): string[] {
@@ -49,6 +50,18 @@ function prefixCandidates(provider: string): string[] {
 /** Strips routing suffixes such as `[1m]` from a model id. */
 export function stripModelSuffix(model: string): string {
   return model.replace(/\[[^\]]*\]$/, "").trim();
+}
+
+/** Antigravity internal model ids without a price of their own. */
+const ANTIGRAVITY_PRICE_ALIASES: Record<string, string> = {
+  "gemini-4-neon-b": "gemini-4-neon",
+  "gemini-pro-orchestrator-neon": "gemini-4-neon",
+  "gemini-flash-worker-agy": "gemini-4-hydrogen",
+};
+
+/** Price-lookup key only; the stored and published model id stays unchanged. */
+function antigravityPriceKey(model: string): string {
+  return ANTIGRAVITY_PRICE_ALIASES[model] ?? model.replace(/^(claude-.+)-(low|medium|high|xhigh)$/, "$1");
 }
 
 function toPrice(entry: RawPriceEntry | undefined): ModelPrice | null {
@@ -76,10 +89,13 @@ function samePrice(a: ModelPrice, b: ModelPrice): boolean {
  * 3. the bare alias only when every prefixed entry agrees on the price.
  */
 export function findPrice(prices: PriceTable, provider: string, model: string): ModelPrice | null {
-  const base = stripModelSuffix(model);
+  const stripped = stripModelSuffix(model);
+  const antigravity = provider === "antigravity";
+  const base = antigravity ? antigravityPriceKey(stripped) : stripped;
   if (!base) return null;
 
-  const exact = toPrice(prices[base]);
+  // Antigravity is priced as the Gemini API, ahead of any bare key.
+  const exact = toPrice((antigravity ? prices[`gemini/${base}`] : undefined) ?? prices[base]);
   if (exact) return exact;
 
   for (const prefix of prefixCandidates(provider)) {
