@@ -94,3 +94,8 @@ Follow `CLAUDE.md` in the repo: light theme, amber accent, IBM Plex Mono labels 
 5. `pnpm build` green (and `pnpm lint` if a `lint` script exists in package.json).
 6. `git log --oneline origin/main..HEAD` → 3 conventional commits, no attribution lines.
 Close with a report: Changed / Found / Blocked.
+
+## Added source formats
+- [x] OpenCode `session_message(id, session_id, type, seq, time_created, time_updated, data)`: assistant rows, `data.{model.providerID, model.id, tokens, cost, time}`. Watermark on `time_updated`, inclusive. The legacy `message` table is still read and yields to a `session_message` row with usage. `outputTokens = output + reasoning`; older ledger rows are corrected once (marker `migration::opencode-output-includes-reasoning`). Commit `df36154`.
+- [x] Antigravity `gen_metadata(idx, data)` + `steps(idx, metadata)`: data.1.4 = usage (2 input, 3 output incl. thinking, 5 cache read, 9 thinking, 11 response id), data.1.19 = model, data.1.20 = key/value (`last_step_index`, `request_id`); step time at metadata.1.1. Dedupe by response id across both roots and forks. Commit `255445f`.
+
