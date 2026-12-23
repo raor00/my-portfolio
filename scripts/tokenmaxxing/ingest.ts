@@ -2,13 +2,13 @@ import type { Database } from "bun:sqlite";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { SOURCES } from "./config";
 import { baseName, listFilesRecursive, type FileStat } from "./lines";
-import { countByAgent, countRows, setSourceFile, sourceFileUnchanged, upsertUsage } from "./ledger";
+import { countByAgent, countRows, getSourceFile, setSourceFile, sourceFileUnchanged, upsertUsage } from "./ledger";
 import { readClaudeFile } from "./parsers/claude";
 import { readCodexFile } from "./parsers/codex";
 import { readContinueFile } from "./parsers/continue";
 import { readGrokFile } from "./parsers/grok";
 import { readPiFile } from "./parsers/pi";
-import { copyOpencodeDb, readOpencodeRows } from "./parsers/opencode";
+import { copyOpencodeDb, readOpencodeRows, readOpencodeV2Rows } from "./parsers/opencode";
 import { copyDevinDb, readDevinRows } from "./parsers/devin";
 import { buildStatsRows, computeUndatedRemainder, parseStatsCache, type StatsCache, type UndatedRemainderModel } from "./parsers/statsCache";
 import type { RawUsage } from "./parsers/types";
@@ -106,6 +106,7 @@ export async function ingestAllSources(db: Database): Promise<IngestResult> {
   const continueFiles = existsSync(SOURCES.continueTokens) ? [statFile(SOURCES.continueTokens)] : [];
   await ingestJsonlFiles(db, continueFiles, stats, (path, onRow) => readContinueFile(path, onRow));
 
+  includeOpencodeReasoningOnce(db);
   resetBrokenOpencodeSessions(db);
   ingestOpencode(db, stats);
   ingestDevin(db, stats);
@@ -178,51 +179,80 @@ export function claudeDatesInLedger(db: Database): Set<string> {
   return new Set(rows.map((row) => row.usage_date));
 }
 
-const OPENCODE_WATERMARK_KEY = `${SOURCES.opencodeDb}::rowid`;
+const opencodeRowidKey = (dbPath: string) => `${dbPath}::rowid`;
+const opencodeUpdatedKey = (dbPath: string) => `${dbPath}::time_updated`;
+const OPENCODE_REASONING_MIGRATION = "migration::opencode-output-includes-reasoning";
+
+/**
+ * Ledger rows written before the fix stored OpenCode's `output`, which excludes
+ * reasoning. Adds it once, in place, so rows whose source is gone are fixed too.
+ * Returns the number of rows changed.
+ */
+export function includeOpencodeReasoningOnce(db: Database): number {
+  return db.transaction(() => {
+    if (getSourceFile(db, OPENCODE_REASONING_MIGRATION)) return 0;
+    const result = db
+      .prepare(
+        "UPDATE usage SET output_tokens = output_tokens + reasoning_tokens WHERE agent = 'opencode' AND reasoning_tokens > 0",
+      )
+      .run();
+    setSourceFile(db, OPENCODE_REASONING_MIGRATION, result.changes, 0);
+    return result.changes;
+  })();
+}
 
 /**
  * Earlier runs keyed opencode sessions on the message id, so every message
  * looked like its own session. Detects that state (session id == external id)
- * and wipes the opencode rows plus the rowid watermark so the next pass
- * re-ingests them with the real `message.session_id`.
+ * and wipes the opencode rows plus the watermarks so the next pass re-ingests
+ * them with the real session id.
  */
-export function resetBrokenOpencodeSessions(db: Database): number {
+export function resetBrokenOpencodeSessions(db: Database, dbPath: string = SOURCES.opencodeDb): number {
   const broken = db
     .prepare("SELECT COUNT(*) AS count FROM usage WHERE agent = 'opencode' AND session_id = external_id")
     .get() as { count: number } | null;
   if (!broken || broken.count === 0) return 0;
 
   const removed = db.prepare("DELETE FROM usage WHERE agent = 'opencode'").run();
-  db.prepare("DELETE FROM source_file WHERE path = ?").run(OPENCODE_WATERMARK_KEY);
+  db.prepare("DELETE FROM source_file WHERE path IN (?, ?)").run(opencodeRowidKey(dbPath), opencodeUpdatedKey(dbPath));
   return removed.changes;
 }
 
-function ingestOpencode(db: Database, stats: IngestStats): void {
-  let mtimeMs = 0;
+/** Newest mtime of a SQLite DB and its WAL; null when the DB is missing. */
+function sqliteMtime(path: string): number | null {
   try {
-    mtimeMs = Math.floor(statSync(SOURCES.opencodeDb).mtimeMs);
+    const dbMtime = Math.floor(statSync(path).mtimeMs);
+    const walMtime = existsSync(`${path}-wal`) ? Math.floor(statSync(`${path}-wal`).mtimeMs) : 0;
+    return Math.max(dbMtime, walMtime);
   } catch {
-    return;
+    return null;
   }
+}
 
-  const watermarkRow = db
-    .prepare("SELECT size, mtime_ms FROM source_file WHERE path = ?")
-    .get(OPENCODE_WATERMARK_KEY) as { size: number; mtime_ms: number } | null;
+/** Ingests both OpenCode message formats: legacy `message` and `session_message`. */
+export function ingestOpencode(db: Database, stats: IngestStats, dbPath: string = SOURCES.opencodeDb): void {
+  includeOpencodeReasoningOnce(db);
+  const mtimeMs = sqliteMtime(dbPath);
+  if (mtimeMs === null) return;
 
-  if (watermarkRow && watermarkRow.mtime_ms === mtimeMs) {
+  const rowid = getSourceFile(db, opencodeRowidKey(dbPath));
+  const updated = getSourceFile(db, opencodeUpdatedKey(dbPath));
+  if (rowid?.mtimeMs === mtimeMs && updated?.mtimeMs === mtimeMs) {
     stats.filesSkipped += 1;
     return;
   }
 
-  const copy = copyOpencodeDb(SOURCES.opencodeDb);
+  const copy = copyOpencodeDb(dbPath);
   if (!copy) return;
   try {
     stats.filesRead += 1;
-    const { rows, maxRowid } = readOpencodeRows(copy.path, watermarkRow?.size ?? 0);
-    for (const row of rows) {
+    const legacy = readOpencodeRows(copy.path, rowid?.size ?? 0);
+    const v2 = readOpencodeV2Rows(copy.path, updated?.size ?? 0);
+    for (const row of [...legacy.rows, ...v2.rows]) {
       if (upsertUsage(db, row, "replace")) stats.rowsWritten += 1;
     }
-    setSourceFile(db, OPENCODE_WATERMARK_KEY, maxRowid, mtimeMs);
+    setSourceFile(db, opencodeRowidKey(dbPath), legacy.maxRowid, mtimeMs);
+    setSourceFile(db, opencodeUpdatedKey(dbPath), v2.maxUpdated, mtimeMs);
   } finally {
     copy.cleanup();
   }
